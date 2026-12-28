@@ -1,11 +1,14 @@
 #!/usr/bin/expect -f
 # Usage: bleach.exp DISK_IMAGE   Boots it (snapshot: image is not modified), bleaches,
 # reboots, reads the verdict, updates the kernel, reboots, checks again.
-set img [lindex $argv 0]; set timeout 900; set fails 0
+set img [lindex $argv 0]; set timeout 900; match_max 200000; set fails 0
 proc sh {cmd} { if {[string match "*exec bash*" $cmd]} { send -- "$cmd\r"; expect -re {READY> $}; send "stty cols 200; echo __RC=0\r"; expect -re {__RC=0\s.*?READY> $}; return 0 }; send -- "$cmd\r"; expect -re {__RC=(\d+)\s.*?READY> $} { return $expect_out(1,string) } timeout { puts "\nTIMEOUT: $cmd"; exit 1 } }
 proc check {name cmd {want 0}} { global fails; set rc [sh "$cmd; echo __RC=\$?"]
   if {$rc == $want} { lappend ::log "ok   $name" } else { lappend ::log "FAIL $name (rc $rc)"; incr fails } }
 proc login {} { expect -re {root@box-of-lies:~# $} {} timeout { puts "\nTIMEOUT: boot"; exit 1 }; sh "TERM=dumb PS1='READY> ' exec bash --noprofile --norc --noediting -i" }
+# Shared libraries that GPU and SoundWire drivers link against. None can drive a mic.
+set plumbing {/(ac97_bus|soundcore|snd|snd-(timer|rawmidi|pcm|pcm-dmaengine|compress|ump|seq-device|soc-core|hda-core|hda-ext-core|sof-intel-hda-mlink))[.]ko}
+set leftovers "! find /lib/modules -path '*/sound/*.ko*' -o -path '*/media/usb/*.ko*' | grep -vE '$plumbing'"
 spawn qemu-system-x86_64 -machine q35 -accel tcg,thread=multi -cpu max -smp 4 -m 2048 -display none -monitor none -serial stdio -no-user-config \
   -drive file=$img,format=raw,if=virtio,snapshot=on -device intel-hda -device hda-duplex,audiodev=a -audiodev none,id=a -nic user,model=virtio
 login
@@ -20,7 +23,7 @@ expect -re {__RC=(\d+)\s.*?READY> $} { if {$expect_out(1,string)==0} {lappend lo
 check "telemetry purged" "! dpkg -s popularity-contest apport kerneloops 2>/dev/null | grep '^Status.*installed'"
 check "telemetry can't come back" "apt-get -s install popularity-contest" 100
 check "no ads at login" "! run-parts /etc/update-motd.d | grep -iE 'ubuntu.com/(pro|esm)|landscape|ESM'"
-check "no camera/mic modules on disk" "! find /lib/modules -path '*/sound/*.ko*' -o -path '*/media/usb/*.ko*' | grep ."
+check "no camera/mic modules on disk" $leftovers
 send "reboot\r"
 expect -re {(STILL ALIVE|We checked for a pulse)} { if {$expect_out(1,string) ne "STILL ALIVE"} {lappend log "ok   verdict on screen after reboot: dead"} else {lappend log "FAIL verdict: STILL ALIVE"; incr fails} } timeout { lappend log "FAIL no verdict on screen"; incr fails }
 send "\r"; login
@@ -30,8 +33,8 @@ check "modprobe is refused" "modprobe snd_hda_intel" 1
 check "kernel update installs" "DEBIAN_FRONTEND=noninteractive apt-get -y --no-install-recommends install linux-image-generic > /root/up.log 2>&1; r=\$?; tail -3 /root/up.log; (exit \$r)"
 check "new kernel arrived" "ls -d /lib/modules/6.8.0-163-generic"
 check "its extra modules arrived" "test -d /lib/modules/6.8.0-163-generic/kernel/drivers/net"
-check "hook deleted its camera/mic modules" "! find /lib/modules -path '*/sound/*.ko*' -o -path '*/media/usb/*.ko*' | grep ."
-check "not in the new initramfs either" "! lsinitramfs /boot/initrd.img-6.8.0-163-generic | grep -E '/(sound|media/usb)/.*\\.ko'"
+check "hook deleted its camera/mic modules" $leftovers
+check "not in the new initramfs either" "! lsinitramfs /boot/initrd.img-6.8.0-163-generic | grep -E '/(sound|media/usb)/.*\\.ko' | grep -vE '$plumbing'"
 send "reboot\r"; login
 check "running the new kernel" "uname -r | grep 6.8.0-163"
 check "still dead on the new kernel" "/root/aurevior/aurevior verify"

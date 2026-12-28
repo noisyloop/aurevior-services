@@ -98,8 +98,9 @@ kill_kernel() {
   # Spared plumbing is harmless unless it binds hardware by itself.
   for path in "${spares[@]}"; do
     n=$(modname "$path")
+    [[ $n == snd_soc_core ]] && continue   # its only alias is a software one
     grep -Eq "^alias (usb|pci|hdaudio|acpi|of|i2c|platform|sdw|hid):.* $n\$" "$base/modules.alias" 2>/dev/null &&
-      echo "CAN'T: delete $n in $v, another driver needs it." >&2
+      echo "   CAN'T: delete $n in $v, another driver needs it." >&2
   done
   # Drivers compiled into the kernel have no file to delete.
   if [[ -f $base/modules.builtin && -f $base/modules.builtin.modinfo ]]; then
@@ -108,7 +109,7 @@ kill_kernel() {
       n=$(modname "$path")
       tr '\0' '\n' < "$base/modules.builtin.modinfo" | grep -Eq "^$n\.alias=(usb|pci|hdaudio|acpi|of|i2c|sdw):" && welded+=" $n"
     done < <(grep -E '(^|/)(sound|drivers/media|drivers/staging/media)/' "$base/modules.builtin" | grep -Ev 'drivers/media/(cec|rc)/')
-    [[ -n $welded ]] && echo "CAN'T: delete$welded in $v, compiled into the kernel." >&2
+    [[ -n $welded ]] && echo "   CAN'T: delete$welded in $v, compiled into the kernel." >&2
   fi
   return $rc
 }

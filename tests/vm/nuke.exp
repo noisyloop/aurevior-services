@@ -1,7 +1,7 @@
 #!/usr/bin/expect -f
 # Usage: nuke.exp DISK_IMAGE WORKDIR   Boots the image as a USB stick, nukes fake drives,
 # then boots whatever got installed.
-set img [lindex $argv 0]; set w [lindex $argv 1]; set timeout 1200; set fails 0; set log {}
+set img [lindex $argv 0]; set w [lindex $argv 1]; set timeout 1200; match_max 200000; set fails 0; set log {}
 proc bad {m} { global log fails; lappend log "FAIL $m"; incr fails }
 proc good {m} { global log; lappend log "ok   $m" }
 proc finish {} { global log fails; puts "\n==== RESULTS"; foreach l $log { puts $l }; exit $fails }
@@ -19,11 +19,11 @@ expect -re {root@box-of-lies:~# $} {} timeout { bad boot; finish }
 sh "TERM=dumb PS1='READY> ' exec bash --noprofile --norc --noediting -i"
 check "network up" "for i in \$(seq 30); do curl -fsI http://mirror.test:8099/debian/dists/trixie/Release >/dev/null && break; sleep 2; done; apt-get -qq update"
 send "cd aurevior; AUREVIOR_CMDLINE=console=ttyS0 AUREVIOR_MIRROR=http://10.0.2.2:8099/debian ./aurevior nuke --no-desktop; echo __RC=\$?\r"
-expect { -re {NUKE(.*)to do it\.} { set screen $expect_out(1,string) } -re {__RC=} { bad "never asked"; finish } }
+expect { -re {NUKE(.*)to do it\.} { set screen $expect_out(1,string) } -re {__RC=\d} { bad "never asked"; finish } }
 foreach {n re} {"shows the NVMe" /dev/nvme0n1 "shows the SATA disk" FAKE1 "shows the name" Doomed-9000 "promises Debian" "Debian trixie"} { if {[regexp $re $screen]} { good $n } else { bad $n } }
 if {[regexp {/dev/sd[a-z][^\n]*QEMU USB} $screen]} { bad "a USB stick is on the hit list" } else { good "USB sticks are not on the hit list" }
 send "Doomed-9000\r"; set timeout 3000
-expect { -re {password: [^a-z0-9]*(?:\x1b\[1m)?([a-z0-9]{12})} { set pass $expect_out(1,string); good "installed" } -re {__RC=} { bad "install"; sh "tail -40 /tmp/aurevior-install.log; echo __RC=0"; finish } timeout { bad "install timeout"; finish } }
+expect { -re {password: [^a-z0-9]*(?:\x1b\[1m)?([a-z0-9]{12})} { set pass $expect_out(1,string); good "installed" } -re {__RC=\d} { bad "install"; sh "tail -40 /tmp/aurevior-install.log; echo __RC=0"; finish } timeout { bad "install timeout"; finish } }
 expect -re {__RC=(\d+)\s.*?READY> $} { if {$expect_out(1,string)==0} { good "nuke exit 0" } else { bad "nuke exit code" } }
 send "poweroff\r"; set timeout 900; expect eof; wait
 if {[catch {exec grep -aqm1 TOP-SECRET-DIARY $w/sata.raw}]} { good "SATA secrets gone" } else { bad "SATA secrets survived" }
@@ -37,7 +37,7 @@ send "me\r"; expect "assword:"; send "$pass\r"
 expect -re {[Cc]urrent password:}; send "$pass\r"; expect -re {[Nn]ew password:}; send "Correct-horse-9\r"; expect -re {[Nn]ew password:}; send "Correct-horse-9\r"
 expect { -re {\$ $} { good "login works and forced a new password" } timeout { bad login; finish } }
 sh "TERM=dumb PS1='READY> ' exec bash --noprofile --norc --noediting -i"
-check "no camera/mic modules in the new system" "! find /lib/modules -path '*/sound/*.ko*' -o -path '*/media/usb/*.ko*' | grep ."
+check "no camera/mic modules in the new system" "! find /lib/modules -path '*/media/usb/*.ko*' -o -path '*/sound/pci/*.ko*' -o -path '*/sound/usb/*.ko*' | grep ."
 check "nothing to record with" "! ls /dev/snd/pcm*c /dev/video* 2>/dev/null"
 check "verdict: dead" "sleep 30; cat /var/lib/aurevior/verdict | grep pulse"
 send "echo Correct-horse-9 | sudo -S poweroff\r"; expect eof

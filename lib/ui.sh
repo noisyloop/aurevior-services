@@ -29,3 +29,9 @@ confirm() {
   IFS= read -r answer || answer=
   [[ $answer == "$1" ]] || { echo "Nothing touched. The junk lives another day."; aurevoir; exit 1; }
 }
+
+model_name() {
+  local v m; v=$(cat /sys/class/dmi/id/sys_vendor 2>/dev/null); m=$(cat /sys/class/dmi/id/product_name 2>/dev/null)
+  [[ -n $m ]] || m=$(tr -d '\0' < /proc/device-tree/model 2>/dev/null)
+  echo "${v:+$v }${m:-unknown model}"
+}

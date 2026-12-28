@@ -5,12 +5,6 @@ VITAL='^(linux-image|linux-generic|systemd|sudo|apt|dpkg|network-manager|netplan
 
 junk_list() { sed 's/#.*//; s/[[:space:]]//g; /^$/d' "$JUNK_FILE"; }
 
-model_name() {
-  local v m; v=$(cat /sys/class/dmi/id/sys_vendor 2>/dev/null); m=$(cat /sys/class/dmi/id/product_name 2>/dev/null)
-  [[ -n $m ]] || m=$(tr -d '\0' < /proc/device-tree/model 2>/dev/null)
-  echo "${v:+$v }${m:-unknown model}"
-}
-
 purge_apt() {
   local p sim hostage todo=() out=
   while read -r p; do

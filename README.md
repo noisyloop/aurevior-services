@@ -12,7 +12,7 @@ sudo ./aurevior verify              # check mic and camera for a pulse
 It shows you the device, you type its name, it goes. It refuses to run over SSH, from a pipe or from cron.
 
 ## Status
-Linux only so far. Windows, Android, macOS, Chromebook and iPhone are not built yet.
+Linux only so far. `bleach` is VM-tested. `nuke` is still being tested: do not use it yet. Windows, Android, macOS, Chromebook and iPhone are not built yet.
 
 ## Bleach (Linux)
 - Purges what's in `lists/linux-junk.txt` (edit it), and stops apt from reinstalling it. Skips a package if removing it would take your desktop, network or kernel along.
@@ -21,6 +21,8 @@ Linux only so far. Windows, Android, macOS, Chromebook and iPhone are not built 
 - After the next reboot it tries both and prints the verdict on screen.
 
 **The speakers die too.** Linux uses the same driver for speaker and microphone.
+
+A few shared sound libraries stay, because GPU drivers won't load without them. They can't drive a mic.
 
 What it can't do:
 - Delete drivers compiled into the kernel, or modules on read-only systems (Silverblue, SteamOS). It tells you which.
