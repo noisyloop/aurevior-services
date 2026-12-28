@@ -1,0 +1,38 @@
+# One package per line. Not installed = ignored. Edit freely.
+# -- telemetry and crash snitches
+popularity-contest
+ubuntu-report
+ubuntu-insights
+ubuntu-insights-desktop
+whoopsie
+apport
+apport-gtk
+apport-kde
+apport-symptoms
+python3-apport
+kerneloops
+reportbug
+abrt
+abrt-cli
+abrt-desktop
+abrt-gui
+abrt-addon-ccpp
+abrt-addon-kerneloops
+abrt-addon-pstoreoops
+abrt-addon-vmcore
+abrt-addon-xorg
+gnome-abrt
+pkgstats
+# -- ads and remote management
+landscape-client
+landscape-common
+ubuntu-advantage-desktop-daemon
+# -- apps that exist to use the camera or mic
+cheese
+gnome-snapshot
+snapshot
+guvcview
+kamoso
+gnome-sound-recorder
+gnome-camera
+v4l2loopback-dkms
