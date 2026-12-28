@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# aurevior: bleach for devices you own.
+set -uo pipefail
+HERE=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+. "$HERE/lib/ui.sh"
+usage() { cat <<U
+sudo ./aurevior bleach              keep the OS, delete the junk, kill mic and camera
+sudo ./aurevior nuke [--no-desktop] erase every internal disk, then install Linux
+sudo ./aurevior verify              check mic and camera for a pulse
+U
+}
+MODE=${1:-}; DESKTOP=1; [[ ${2:-} == --no-desktop ]] && DESKTOP=0
+case $MODE in bleach|nuke|verify) ;; *) usage; exit 2 ;; esac
+[[ $(uname -s) == Linux ]] || die "Only Linux so far. The rest is coming."
+((EUID == 0)) || die "Needs root: sudo ./aurevior $MODE"
+[[ $MODE == verify ]] && exec "$HERE/linux/verify.sh"
+in_the_open
+. "$HERE/linux/hooks.sh"; . "$HERE/linux/$MODE.sh"
+"$MODE"
