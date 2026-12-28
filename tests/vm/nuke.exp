@@ -1,0 +1,44 @@
+#!/usr/bin/expect -f
+# Usage: nuke.exp DISK_IMAGE WORKDIR   Boots the image as a USB stick, nukes fake drives,
+# then boots whatever got installed.
+set img [lindex $argv 0]; set w [lindex $argv 1]; set timeout 1200; set fails 0; set log {}
+proc bad {m} { global log fails; lappend log "FAIL $m"; incr fails }
+proc good {m} { global log; lappend log "ok   $m" }
+proc finish {} { global log fails; puts "\n==== RESULTS"; foreach l $log { puts $l }; exit $fails }
+proc sh {cmd} { if {[string match "*exec bash*" $cmd]} { send -- "$cmd\r"; expect -re {READY> $}; send "stty cols 200; echo __RC=0\r"; expect -re {__RC=0\s.*?READY> $}; return 0 }; send -- "$cmd\r"; expect -re {__RC=(\d+)\s.*?READY> $} { return $expect_out(1,string) } timeout { bad "timeout: $cmd"; finish } }
+proc check {name cmd {want 0}} { set rc [sh "$cmd; echo __RC=\$?"]; if {$rc == $want} { good $name } else { bad "$name (rc $rc)" } }
+# Disks full of a recognisable secret, plus one USB stick that must survive.
+exec sh -c "yes TOP-SECRET-DIARY | head -c 200000000 > $w/nvme.raw; truncate -s 10G $w/nvme.raw; yes TOP-SECRET-DIARY | head -c 67108864 > $w/sata.raw; cp $w/sata.raw $w/stick.raw"
+set common {-machine q35 -accel tcg,thread=multi -cpu max -smp 4 -m 2048 -display none -monitor none -serial stdio -no-user-config -nic user,model=virtio -device intel-hda -audiodev none,id=a -device hda-duplex,audiodev=a}
+set nvme "-drive file=$w/nvme.raw,format=raw,if=none,id=n -device nvme,serial=FAKE0,drive=n"
+spawn qemu-system-x86_64 {*}$common -smbios type=1,manufacturer=Fake,product=Doomed-9000 -device qemu-xhci \
+  -drive file=$img,format=raw,if=none,id=u,snapshot=on -device usb-storage,drive=u,removable=on,bootindex=0 {*}$nvme \
+  -drive file=$w/sata.raw,format=raw,if=none,id=s -device ide-hd,drive=s,serial=FAKE1 \
+  -drive file=$w/stick.raw,format=raw,if=none,id=k -device usb-storage,drive=k,removable=on
+expect -re {root@box-of-lies:~# $} {} timeout { bad boot; finish }
+sh "TERM=dumb PS1='READY> ' exec bash --noprofile --norc --noediting -i"
+check "network up" "for i in \$(seq 30); do curl -fsI http://mirror.test:8099/debian/dists/trixie/Release >/dev/null && break; sleep 2; done; apt-get -qq update"
+send "cd aurevior; AUREVIOR_CMDLINE=console=ttyS0 AUREVIOR_MIRROR=http://10.0.2.2:8099/debian ./aurevior nuke --no-desktop; echo __RC=\$?\r"
+expect { -re {NUKE(.*)to do it\.} { set screen $expect_out(1,string) } -re {__RC=} { bad "never asked"; finish } }
+foreach {n re} {"shows the NVMe" /dev/nvme0n1 "shows the SATA disk" FAKE1 "shows the name" Doomed-9000 "promises Debian" "Debian trixie"} { if {[regexp $re $screen]} { good $n } else { bad $n } }
+if {[regexp {/dev/sd[a-z][^\n]*QEMU USB} $screen]} { bad "a USB stick is on the hit list" } else { good "USB sticks are not on the hit list" }
+send "Doomed-9000\r"; set timeout 3000
+expect { -re {password: [^a-z0-9]*(?:\x1b\[1m)?([a-z0-9]{12})} { set pass $expect_out(1,string); good "installed" } -re {__RC=} { bad "install"; sh "tail -40 /tmp/aurevior-install.log; echo __RC=0"; finish } timeout { bad "install timeout"; finish } }
+expect -re {__RC=(\d+)\s.*?READY> $} { if {$expect_out(1,string)==0} { good "nuke exit 0" } else { bad "nuke exit code" } }
+send "poweroff\r"; set timeout 900; expect eof; wait
+if {[catch {exec grep -aqm1 TOP-SECRET-DIARY $w/sata.raw}]} { good "SATA secrets gone" } else { bad "SATA secrets survived" }
+if {[catch {exec grep -aqm1 TOP-SECRET-DIARY $w/nvme.raw}]} { good "NVMe secrets gone" } else { bad "NVMe secrets survived" }
+if {[catch {exec sh -c "yes TOP-SECRET-DIARY | head -c 67108864 | cmp - $w/stick.raw"}]} { bad "USB stick was touched" } else { good "USB stick untouched" }
+spawn qemu-system-x86_64 {*}$common {*}$nvme
+set verdict 0
+expect { "We checked for a pulse" { set verdict 1; exp_continue } "STILL ALIVE" { set verdict 2; exp_continue } "aurevior login:" {} timeout { bad "new system boot"; finish } }
+good "Debian boots from the nuked disk"
+send "me\r"; expect "assword:"; send "$pass\r"
+expect -re {[Cc]urrent password:}; send "$pass\r"; expect -re {[Nn]ew password:}; send "Correct-horse-9\r"; expect -re {[Nn]ew password:}; send "Correct-horse-9\r"
+expect { -re {\$ $} { good "login works and forced a new password" } timeout { bad login; finish } }
+sh "TERM=dumb PS1='READY> ' exec bash --noprofile --norc --noediting -i"
+check "no camera/mic modules in the new system" "! find /lib/modules -path '*/sound/*.ko*' -o -path '*/media/usb/*.ko*' | grep ."
+check "nothing to record with" "! ls /dev/snd/pcm*c /dev/video* 2>/dev/null"
+check "verdict: dead" "sleep 30; cat /var/lib/aurevior/verdict | grep pulse"
+send "echo Correct-horse-9 | sudo -S poweroff\r"; expect eof
+finish

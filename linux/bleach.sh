@@ -32,6 +32,12 @@ purge_apt() {
   if [[ -f /etc/default/motd-news ]]; then
     sed -i 's/^ENABLED=.*/ENABLED=0/' /etc/default/motd-news; rm -f /var/cache/motd-news; zap "ads in your login message"
   fi
+  # Ubuntu's sales pitch, at login and inside apt. dpkg leaves deleted conffiles deleted.
+  local ad found=0
+  for ad in /etc/update-motd.d/{10-help-text,50-motd-news,88-esm-announce,90-updates-available,91-contract-ua-esm-status} /etc/apt/apt.conf.d/20apt-esm-hook.conf; do
+    [[ -e $ad ]] && rm -f "$ad" && found=1
+  done
+  ((found)) && zap "Ubuntu Pro's sales pitch"
   if command -v pro >/dev/null; then pro config set apt_news=false >/dev/null 2>&1 && zap "ads in apt"; fi
 }
 

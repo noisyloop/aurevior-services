@@ -88,13 +88,16 @@ linux_blockers() {   # prints why Linux can't be installed, or nothing
   ((best >= MIN_GB)) || { echo "no disk of $MIN_GB GB or more"; return; }
   [[ $(uname -m) == x86_64 || -d /sys/firmware/efi ]] || { echo "this ARM board has no UEFI"; return; }
   curl -fsI -m 20 "$MIRROR/dists/$SUITE/Release" >/dev/null 2>&1 || { echo "can't reach $MIRROR"; return; }
-  need debootstrap debootstrap && need sfdisk fdisk && need mkfs.vfat dosfstools && need mkfs.ext4 e2fsprogs || echo "installer tools are missing"
+  need debootstrap debootstrap && need sfdisk fdisk && need mkfs.vfat dosfstools && need mkfs.ext4 e2fsprogs && need_keyring || echo "installer tools are missing"
 }
 need() {   # command, package: fetch it into the live system if absent
   command -v "$1" >/dev/null && return 0
   if [[ -z ${APT_FRESH:-} ]]; then apt-get -qq update >/dev/null 2>&1; APT_FRESH=1; fi
   apt-get -y install "$2" >/dev/null 2>&1; command -v "$1" >/dev/null
 }
+
+KEYRING=/usr/share/keyrings/debian-archive-keyring.gpg
+need_keyring() { [[ -s $KEYRING ]] || apt-get -y install debian-archive-keyring >/dev/null 2>&1; [[ -s $KEYRING ]]; }
 
 install_linux() {
   local d=$1 p= arch efi=0 grub pkgs pass user=me m=/mnt/aurevior
@@ -108,12 +111,12 @@ install_linux() {
   mkfs.vfat -F32 "/dev/$d${p}2" >/dev/null && mkfs.ext4 -qF "/dev/$d${p}3" || return 1
   mkdir -p $m && mount "/dev/$d${p}3" $m && mkdir -p $m/boot/efi && mount "/dev/$d${p}2" $m/boot/efi || return 1
   echo "   Downloading Debian $SUITE. Go make a coffee."
-  debootstrap --arch="$arch" "$SUITE" $m "$MIRROR" > /tmp/aurevior-install.log 2>&1 || return 1
+  debootstrap --force-check-gpg --keyring="$KEYRING" --arch="$arch" "$SUITE" $m "$MIRROR" > /tmp/aurevior-install.log 2>&1 || return 1
   local u3 u2; u3=$(blkid -s UUID -o value "/dev/$d${p}3"); u2=$(blkid -s UUID -o value "/dev/$d${p}2")
   printf 'UUID=%s / ext4 errors=remount-ro 0 1\nUUID=%s /boot/efi vfat umask=0077 0 1\n' "$u3" "$u2" > $m/etc/fstab
   echo aurevior > $m/etc/hostname; printf '127.0.0.1 localhost\n127.0.1.1 aurevior\n' > $m/etc/hosts
-  printf 'deb %s %s main non-free-firmware\ndeb %s %s-updates main non-free-firmware\ndeb http://security.debian.org/debian-security %s-security main non-free-firmware\n' \
-    "$MIRROR" $SUITE "$MIRROR" $SUITE $SUITE > $m/etc/apt/sources.list
+  printf 'deb %s %s main non-free-firmware\ndeb %s %s-updates main non-free-firmware\ndeb %s/debian-security %s-security main non-free-firmware\n' \
+    "$MIRROR" $SUITE "$MIRROR" $SUITE "${MIRROR%/debian}" $SUITE > $m/etc/apt/sources.list
   cp /etc/resolv.conf $m/etc/resolv.conf 2>/dev/null
   # Hooks go in before the kernel, so camera and mic drivers never get a first day.
   install_hooks $m "$HERE"; install_verify $m "$HERE"
