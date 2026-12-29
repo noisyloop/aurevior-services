@@ -1,0 +1,10 @@
+ROKU PLAYER OR TV
+
+Keeping it
+  - Settings > Privacy > Smart TV Experience. Untick "Use info from TV inputs". TVs only, and only on the TV itself.
+  - Settings > Privacy > Advertising. Turn off personalised ads.
+  - Settings > Privacy > Microphone. Block it.
+
+Selling or giving it away
+  1. Settings > System > Advanced system settings > Factory reset.
+  2. Remove it from your account: https://my.roku.com

@@ -1,0 +1,9 @@
+HOMEPOD
+
+Keeping it
+  - Home app > hold the HomePod > settings. Turn off listening for "Siri".
+  - Strongest option: unplug it.
+
+Selling or giving it away
+  1. Home app > hold the HomePod > settings > Remove or Reset HomePod.
+  2. Check it has gone from https://icloud.com/find

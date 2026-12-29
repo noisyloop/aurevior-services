@@ -1,0 +1,12 @@
+AMAZON ECHO AND ECHO SHOW
+
+Keeping it
+  - Press the mic button. A red light means the mic is off. Slide the camera cover shut on a Show.
+  - Delete your recordings: Alexa app > More > Alexa Privacy > Review Voice History.
+  - Strongest option: unplug it.
+
+Selling or giving it away
+  1. Delete your recordings first, as above.
+  2. Alexa app > Devices > pick it > Settings > Deregister.
+  3. Then factory reset it. Buttons differ by model, so look yours up on Amazon's help pages.
+  4. On an Echo Show, do NOT pick the reset that keeps your smart home connections.

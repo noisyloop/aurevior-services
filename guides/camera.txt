@@ -1,0 +1,12 @@
+DOORBELL, SECURITY CAMERA OR BABY MONITOR
+
+Keeping it
+  - Change the password and turn on two-step sign-in. A leaked password is how strangers get in.
+  - Check who else has access in the app, and remove anyone who should not.
+  - Indoor security camera: unplug it when you are home. Not a baby monitor you rely on.
+
+Selling or giving it away
+  1. Save any footage you want, then delete it all in the app.
+  2. Remove the device in its app. Ring: Device Settings > General Settings > Remove This Device.
+  3. Hold its reset button until it restarts. Take out the memory card.
+  4. Cancel the subscription.

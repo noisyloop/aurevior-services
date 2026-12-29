@@ -1,0 +1,10 @@
+SMARTWATCH OR FITNESS BAND
+
+Keeping it
+  - Apple Watch: Settings > Privacy & Security. Turn off mic access and analytics.
+  - Others: use the maker's app to turn off location, mic and health sharing.
+
+Selling or giving it away
+  1. Apple Watch: with both nearby, iPhone Watch app > All Watches > the (i) > Unpair. This erases it and removes the lock. Remove the phone plan too.
+  2. Others: factory reset it on the watch, then remove it in its app.
+  3. Delete your health data in the app if you are closing the account.

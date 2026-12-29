@@ -1,0 +1,11 @@
+AMAZON FIRE TABLET OR KINDLE
+
+Keeping it
+  - Tablet: Settings > Security & Privacy. Turn off usage data and ads. Turn Alexa off in Settings.
+  - Kindle: switch on airplane mode when you are not downloading books.
+
+Selling or giving it away
+  1. Take out the memory card if it has one.
+  2. Tablet: Settings > Device Options > Reset to Factory Defaults.
+  3. Kindle: Settings > Device Options > Reset.
+  4. Remove it from your Amazon account: Amazon > Account > Devices > Deregister.

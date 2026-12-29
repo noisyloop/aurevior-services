@@ -1,0 +1,13 @@
+SAMSUNG TV
+
+Keeping it
+  - Settings > Terms & Privacy > Viewing Information Services. Turn it off. This is what watches what you watch.
+  - Same menu: turn off interest-based ads and voice recognition.
+  - Strongest option: disconnect it from the Wi-Fi and use it as a plain screen.
+
+Selling or giving it away
+  1. Sign out of Netflix and every other app first.
+  2. Settings > General > Reset. The PIN is usually 0000.
+  3. Remove it from your Samsung account and the SmartThings app.
+
+Maker or official page: https://www.samsung.com/us/support/answer/ANS10010616/

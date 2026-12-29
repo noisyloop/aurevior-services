@@ -1,0 +1,16 @@
+WINDOWS PC
+
+Keeping it
+  - Uninstall junk: Settings > Apps > Installed apps.
+  - Mic and camera: Settings > Privacy & security > Microphone, then Camera. Turn access off.
+  - Tracking: Settings > Privacy & security. Turn off ad and optional diagnostic options. Home and Pro still send basic diagnostics.
+  - Clean out caches and history: BleachBit, https://www.bleachbit.org
+
+Selling or giving it away
+  1. Back up your files. Sign out of your browser and apps.
+  2. Settings > System > Recovery > Reset this PC > Remove everything.
+  3. Choose Change settings and turn on "Clean data". It takes longer and makes files harder to recover.
+  4. Remove the PC from your Microsoft account: https://account.microsoft.com/devices
+  5. Very sensitive files on it? Take the drive out and keep it, or destroy it.
+
+Maker or official page: https://support.microsoft.com/en-us/help/4026602/

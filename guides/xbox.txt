@@ -1,0 +1,10 @@
+XBOX
+
+Keeping it
+  - Settings > Account > Privacy & online safety. Turn off optional diagnostic data and ads.
+  - Unplug a Kinect or headset you do not use.
+
+Selling or giving it away
+  1. Check your saves are in the cloud. Take the disc out.
+  2. Settings > System > Console info > Reset console > Reset and remove everything.
+  3. Remove it from your account: https://account.microsoft.com/devices

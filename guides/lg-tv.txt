@@ -1,0 +1,12 @@
+LG TV
+
+Keeping it
+  - Settings > General > System > Additional Settings > Live Plus. Turn it off. This is what watches what you watch.
+  - Check it again every few months: updates have been reported to turn it back on.
+  - Turn off ads and voice features in the same area.
+  - Strongest option: disconnect it from the Wi-Fi and use it as a plain screen.
+
+Selling or giving it away
+  1. Sign out of Netflix and every other app first.
+  2. Settings > General > System > Reset to Initial Settings.
+  3. Remove it from your LG account and the ThinQ app.

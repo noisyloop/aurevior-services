@@ -1,0 +1,14 @@
+GOOGLE NEST OR HOME SPEAKER, DISPLAY OR CAMERA
+
+Keeping it
+  - Speaker or display: slide the mic switch off. Turn camera off on a Hub Max.
+  - Delete your recordings: https://myactivity.google.com
+  - Strongest option: unplug it.
+
+Selling or giving it away
+  1. Save any camera footage you want. Removing a camera deletes its history for good.
+  2. Google Home app > hold the device's tile > Settings > Remove device.
+  3. Then factory reset it. Google's page below shows the button for each model.
+  4. Cancel Nest Aware if you pay for it.
+
+Maker or official page: https://support.google.com/googlehome/answer/7073477

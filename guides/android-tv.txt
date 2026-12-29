@@ -1,0 +1,11 @@
+ANDROID TV OR GOOGLE TV
+
+Keeping it
+  - With a USB debugging port: ./aurevior android bleach
+  - Otherwise: Settings > Privacy. Turn off usage reports, ads and mic access.
+  - Sony and others may include Samba TV, which tracks what you watch. Turn it off in Settings.
+
+Selling or giving it away
+  1. Sign out of Netflix and every other app first.
+  2. Settings > System > About > Reset > Factory reset.
+  3. Remove it from your Google account: https://myaccount.google.com/device-activity

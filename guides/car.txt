@@ -1,0 +1,13 @@
+CAR
+
+Keeping it
+  - Look for data sharing or connected services in the screen settings and in its app. Opt out.
+  - Do not sync contacts and messages when you pair a phone. Renting? Delete your phone before you return it.
+
+Selling or giving it away
+  1. Delete every paired phone, your home address and your garage door codes.
+  2. Factory reset the screen. It is usually under Settings. The manual has the steps.
+  3. Remove the car from its app, and cancel connected services. Otherwise you could still track the next owner.
+  4. Leave the driving systems alone.
+
+Maker or official page: https://consumer.ftc.gov/blog/2018/08/selling-your-car-clear-your-personal-data-first

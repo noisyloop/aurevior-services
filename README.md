@@ -32,75 +32,72 @@ You may not need this tool.
 - **Keeping it, just want it cleaner:** [BleachBit](https://www.bleachbit.org) clears caches, history and leftovers on Windows and Linux. It doesn't erase a whole computer for sale.
 
 ## Where it stands
-Linux, Android and iPhone have code. Everything else below is a plan.
+Linux, Android and iPhone have code. Most other devices have a guide.
 
 | Status | Meaning |
 |---|---|
 | **Works** | Tested in a VM. Not on real hardware yet. |
 | **New** | Tested against a fake device only. Try it on one you can spare. |
 | **Untested** | Code exists. Don't run it. |
-| **Planned** | No code yet. The device should allow it. |
-| **Partial** | Planned, but the maker blocks part of it. |
-| **Guide only** | No way in for a script. aurevior tells you which settings, plugs or screws. |
-
-The plan is a starting point, not a promise. Each command gets checked against official docs before it's coded, and rows will change.
 
 ## Every device
-
-### Computers
-| Device | Bleach | Nuke |
+### Ones a script can help with
+| Device | Bleach (keep it) | Nuke (get rid of it) |
 |---|---|---|
-| Linux PC (Ubuntu, Debian) | **Works** | **Untested** |
-| Linux PC (Fedora, Arch) | **Untested** | **Untested** |
-| Steam Deck, read-only Linux | Partial: the system image is locked | Planned |
-| Raspberry Pi and other small boards | Untested | Planned: wipe the card, write a fresh one |
-| Windows PC | Planned | Same as a Linux PC |
-| Mac, Intel | Partial: macOS seals its own apps | Planned: erase, then Linux |
-| Mac, Apple silicon | Partial: same seal | Planned: erase. Linux on some models |
-| Chromebook | Guide only: ChromeOS is locked | Planned: Powerwash, Full ROM, Linux |
+| Linux PC (Ubuntu, Debian) | **Works** | **Untested**, don't run |
+| Linux PC (Fedora, Arch) | **Untested** | **Untested**, don't run |
+| Android phone or tablet | **New** | **New**: checks it, then you erase it |
+| Android TV, Google TV | **New**, USB debugging port needed | **New**: checks it, then you erase it |
+| iPhone, iPad | **New**: guide | **New**: checks it, then you erase it |
 
-### Phones and tablets
-| Device | Bleach | Nuke |
-|---|---|---|
-| Android phone or tablet | **New** | **New**: walks you through a safe erase. Points to LineageOS |
-| Amazon Fire tablet | Partial | Partial: few models unlock |
-| iPhone X and older | **New**, guide only | **New**, guide only: erase, then jailbreak and Linux options |
-| iPhone XR, XS and newer | **New**, guide only | **New**, guide only: erase. No Linux |
-| iPad | **New**, guide only | **New**, guide only: erase. Jailbreak on some old models |
-| E-reader (Kindle, Kobo) | Partial | Guide only: factory reset |
+### Ones with a guide
+Each is a short page: how to stop it listening and tracking, and how to wipe it before you let it go. Read them here, or run `./aurevior guide` for the list. Nothing to install and nothing gets changed.
 
-### TVs and streaming
-| Device | Bleach | Nuke |
-|---|---|---|
-| Android TV, Google TV | **New**, USB debugging port needed | Guide only: factory reset |
-| Fire TV | Partial, over adb | Guide only: factory reset |
-| Samsung TV (Tizen) | Guide only | Guide only: factory reset |
-| LG TV (webOS) | Guide only | Guide only: factory reset |
-| Roku, Apple TV | Guide only | Guide only: factory reset |
+The rule for all of them: **remove it from your account, then factory reset it.** A reset alone can leave it tied to you.
 
-### Things that listen or watch
-| Device | Bleach | Nuke |
-|---|---|---|
-| Amazon Echo, Google Nest, HomePod, Sonos | Guide only: mute switch, delete recordings | Guide only: reset, unlink, unplug |
-| Smart displays (Echo Show, Nest Hub) | Guide only: mute switch and camera cover | Guide only: reset, unlink, unplug |
-| Doorbells and security cameras | Guide only | Partial: open firmware on some models |
-| Baby monitors, smart toys | Guide only | Guide only: reset, unlink, battery out |
-| Robot vacuums | Guide only | Partial: local-only software on some models |
+**Computers**
+- [Windows PC](guides/windows.txt)
+- [Mac](guides/mac.txt)
+- [Chromebook](guides/chromebook.txt)
+- [Raspberry Pi, Steam Deck and other small computers](guides/small-computer.txt)
 
-### Everything else
-| Device | Bleach | Nuke |
-|---|---|---|
-| Router | Guide only | Planned: OpenWrt on supported models |
-| Printer | Guide only | Guide only: factory reset |
-| Xbox, PlayStation, Switch | Guide only | Guide only: factory reset |
-| VR headset (Meta Quest) | Partial, over a USB cable | Guide only: factory reset |
-| Smartwatch, fitness band | Guide only | Guide only: unpair and erase |
-| Fridges, washers, thermostats, bulbs, plugs | Guide only: take it off the Wi-Fi | Guide only: reset, unlink |
-| Car | Guide only: opt out, wipe paired phones | Guide only: factory reset the screen. Never touch the driving systems |
+**TVs and streaming**
+- [Samsung TV](guides/samsung-tv.txt)
+- [LG TV](guides/lg-tv.txt)
+- [Roku player or TV](guides/roku.txt)
+- [Fire TV stick, box or television](guides/fire-tv.txt)
+- [Android TV or Google TV](guides/android-tv.txt)
+- [Apple TV](guides/apple-tv.txt)
 
-Missing one? Open an issue with the make and model.
+**Things that listen or watch**
+- [Amazon Echo and Echo Show](guides/echo.txt)
+- [Google Nest or Home speaker, display or camera](guides/google-nest.txt)
+- [HomePod](guides/homepod.txt)
+- [Sonos speaker](guides/sonos.txt)
+- [Doorbell, security camera or baby monitor](guides/camera.txt)
+- [Smart toy](guides/smart-toy.txt)
+- [Robot vacuum](guides/vacuum.txt)
 
-## What's coming, in detail
+**Games and gadgets**
+- [Xbox](guides/xbox.txt)
+- [PlayStation 4 or 5](guides/playstation.txt)
+- [Nintendo Switch](guides/switch.txt)
+- [Meta Quest headset](guides/vr-headset.txt)
+- [Smartwatch or fitness band](guides/watch.txt)
+- [Amazon Fire tablet or Kindle](guides/fire-tablet.txt)
+
+**Home and car**
+- [Router](guides/router.txt)
+- [Printer](guides/printer.txt)
+- [Fridge, washer, thermostat, bulb or plug](guides/appliance.txt)
+- [Car](guides/car.txt)
+
+Menus move between models and updates, so a path may not match yours exactly. Most steps come from general knowledge, not from testing each device. Where a maker's own page was found, the guide links to it.
+
+Missing one, or a step is wrong? Open an issue with the make and model.
+
+## More detail
+The Windows, macOS and Chromebook parts below are plans for scripts. Until then, use the guides.
 
 ### Windows
 - Remove junk apps for every user, and from the install image so new accounts don't get them.
@@ -144,11 +141,6 @@ Current ways to erase one:
 - Never silent, never over a network.
 - After a reboot it tries the mic and camera. If either works, it prints `STILL ALIVE` and what survived.
 - If something can't be deleted, it says so in one line.
-
-## Decide before we code
-1. **Windows sound:** kill the speakers along with the mic, like Linux does, or keep the speakers and only disable the mic?
-2. **TVs without a USB debug port:** some only offer adb over Wi-Fi. That breaks "never over a network". Allow it on your home network, or leave those TVs as guide only?
-3. **What comes after Android.** Linux nuke is parked for now.
 
 ## Bleach (Linux)
 - Purges what's in `lists/linux-junk.txt` (edit it), and stops apt from reinstalling it. Skips a package if removing it would take your desktop, network or kernel along.
