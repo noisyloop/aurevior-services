@@ -7,9 +7,18 @@ usage() { cat <<U
 sudo ./aurevior bleach              keep the OS, delete the junk, kill mic and camera
 sudo ./aurevior nuke [--no-desktop] erase every internal disk, then install Linux
 sudo ./aurevior verify              check mic and camera for a pulse
+
+Android phone, tablet or TV on a USB cable (run from a Linux or Mac computer):
+./aurevior android bleach [--keep-mic]  delete the junk, switch off mic and camera
+./aurevior android nuke                 get it ready to sell: sign out, then erase
 U
 }
 MODE=${1:-}; DESKTOP=1; [[ ${2:-} == --no-desktop ]] && DESKTOP=0
+if [[ $MODE == android ]]; then
+  KEEP_MIC=0; [[ ${3:-} == --keep-mic ]] && KEEP_MIC=1
+  case ${2:-}${3:+ $3} in bleach|"bleach --keep-mic"|nuke) ;; *) usage; exit 2 ;; esac
+  . "$HERE/android/android.sh"; in_the_open; "android_$2"; exit
+fi
 case $MODE in bleach|nuke|verify) ;; *) usage; exit 2 ;; esac
 [[ $(uname -s) == Linux ]] || die "Only Linux so far. The rest is coming."
 ((EUID == 0)) || die "Needs root: sudo ./aurevior $MODE"

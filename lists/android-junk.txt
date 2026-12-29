@@ -1,0 +1,32 @@
+# Only removed if it came preinstalled. Apps you installed yourself are left alone. Edit freely.
+# Facebook's hidden helpers (not the Facebook app itself)
+com.facebook.appmanager
+com.facebook.services
+com.facebook.system
+# Carrier and maker app installers: these push ads and apps you never asked for
+com.aura.oobe.samsung.gl
+com.aura.oobe.att
+com.ironsource.appcloud.oobe
+com.LogiaGroup.LogiaDeck
+com.dti.att
+com.dti.tracfone
+com.amazon.appmanager
+com.netflix.partner.activation
+com.att.iqi
+# Samsung: ad profiling, diagnostics, Bixby
+com.samsung.android.rubin.app
+com.sec.android.diagmonagent
+com.samsung.android.app.spage
+com.samsung.android.bixby.agent
+com.samsung.android.bixby.wakeup
+# Xiaomi: ads and analytics
+com.miui.analytics
+com.miui.msa.global
+com.miui.systemAdSolution
+# Always-listening "OK Google" enrolment
+com.android.hotwordenrollment.okgoogle
+com.android.hotwordenrollment.xgoogle
+# TVs: viewing tracker and home-screen ads
+tv.samba.ssm
+com.google.android.tvrecommendations
+com.google.android.leanbacklauncher.recommendations
