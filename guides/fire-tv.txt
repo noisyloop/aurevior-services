@@ -1,9 +1,28 @@
-FIRE TV STICK, BOX OR TELEVISION
+FIRE TV STICK, BOX OR TV
 
-Keeping it
-  - Settings > Preferences > Privacy Settings. Turn off Device Usage Data, Collect App and Over-the-Air Usage, and Interest-based Ads.
-  - Voice remote: it listens when you hold the button. Take the batteries out if you want to be sure.
+Fire OS is Android underneath, so you can strip a lot of it over a USB-debugging / ADB link from a computer, without rooting.
 
-Selling or giving it away
-  1. Settings > My Fire TV > Reset to Factory Defaults.
-  2. Remove it from your Amazon account: Amazon > Account > Devices > Deregister.
+KEEPING IT (stop it watching and tracking)
+  - On the Fire TV: Settings > Preferences > Privacy Settings. Turn off Device Usage Data,
+    Collect App and Over-the-Air Usage Data, and Interest-based Ads.
+  - Settings > Preferences > Featured Content: turn off video and audio autoplay.
+
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - Debloat over ADB (no root): enable Settings > My Fire TV > Developer Options > ADB
+    debugging, then from a computer:  adb connect <TV-IP>  and  adb shell pm disable-user
+    --user 0 <package>  for Amazon's ad, metrics and crash packages.
+    Tool that automates it: Fire-Tools  https://github.com/mrhaydendp/Fire-Tools
+    Caveats: some packages are "protected" and refuse; a background service can re-enable
+    them at boot; a firmware update can undo it; the newest "Vega OS" sticks have no ADB.
+  - Deeper: a rooted Fire TV Cube can run CoreELEC/Kodi, but root depends on model and is
+    mostly older hardware. If ads are the whole problem, DNS-block Amazon telemetry instead.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Settings > My Fire TV > Reset to Factory Defaults. This also deregisters it.
+  2. Double-check it is gone: Amazon > Account & Lists > Content & Devices > Devices.
+
+Pages and projects:
+  Reset: https://www.amazon.com/gp/help/customer/display.html?nodeId=GBVZEZKT6A6LH4UP
+  Fire-Tools: https://github.com/mrhaydendp/Fire-Tools
+
+Only your own device. One confirmation, no undo. au revoir.

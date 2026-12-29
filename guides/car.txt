@@ -1,13 +1,24 @@
 CAR
 
-Keeping it
-  - Look for data sharing or connected services in the screen settings and in its app. Opt out.
-  - Do not sync contacts and messages when you pair a phone. Renting? Delete your phone before you return it.
+A modern car is a computer that stored your phone's contacts, call logs, texts, locations, home address and garage codes. Selling it without wiping that is a real risk.
 
-Selling or giving it away
-  1. Delete every paired phone, your home address and your garage door codes.
-  2. Factory reset the screen. It is usually under Settings. The manual has the steps.
-  3. Remove the car from its app, and cancel connected services. Otherwise you could still track the next owner.
-  4. Leave the driving systems alone.
+KEEPING IT (stop it watching and tracking)
+  - In the infotainment screen settings and in the car's companion app, find data-sharing /
+    connected-services options and opt out.
+  - Do not sync contacts/messages when you pair a phone you do not own. Renting? Delete your
+    phone from the car before you hand it back.
 
-Maker or official page: https://consumer.ftc.gov/blog/2018/08/selling-your-car-clear-your-personal-data-first
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - Nothing to flash here, and do not touch the driving/ECU systems — only the infotainment.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Delete every paired phone and its downloaded contacts/call history.
+  2. Delete saved locations: home, work, and especially any garage-door/gate codes.
+  3. Factory reset the infotainment system (usually under Settings; the manual has the steps).
+  4. Remove the car from its app and cancel connected services — otherwise you can still see
+     and sometimes control the car after it is sold.
+
+Pages and projects:
+  FTC guidance: https://consumer.ftc.gov/articles/clearing-personal-information-cars
+
+Only your own device. One confirmation, no undo. au revoir.

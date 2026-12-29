@@ -1,0 +1,29 @@
+BLOCK THE SPYING YOU CANNOT UNINSTALL (WHOLE-HOME)
+
+When a device is locked and you cannot root or replace it — a smart TV, a Roku, an appliance — you can still stop it talking to its tracker, for every device at once, at the network.
+
+KEEPING IT (stop it watching and tracking)
+  - Run Pi-hole or AdGuard Home (free) on a Raspberry Pi, an old PC, or inside your router.
+    https://pi-hole.net   https://adguard.com/adguard-home/overview.html
+  - Set it as your router's DNS so every device uses it. Add smart-TV/telemetry blocklists
+    (there are maintained Samsung/LG/Roku lists on GitHub).
+  - Check the query log to see what each device actually contacts, and block the trackers while
+    leaving the streaming domains alone.
+
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - Many TVs (Samsung, Roku especially) HARDCODE a fallback DNS like 8.8.8.8 to dodge your
+    filter. Close that door at the router: redirect/NAT all outbound port 53 to your Pi-
+      hole,
+    and block outbound DoT on port 853 so they cannot tunnel lookups either.
+  - A device that connects straight to a hardcoded IP (no DNS) needs a firewall IP block; a
+    router running OpenWrt/pfSense/OPNsense can do all of this.
+  - Honest limit: on-device ACR fingerprinting can still happen locally; blocking stops the
+    upload, which is what matters. The surest fix is still to keep the TV off the internet.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Not for selling — this is about living with hardware you cannot free.
+
+Pages and projects:
+  Pi-hole: https://pi-hole.net   AdGuard Home: https://github.com/AdguardTeam/AdGuardHome
+
+Only your own device. One confirmation, no undo. au revoir.

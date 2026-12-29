@@ -1,9 +1,21 @@
 NINTENDO SWITCH
 
-Keeping it
-  - System Settings > User > your profile. Turn off sharing options.
+A full initialize wipes the console; connect to the internet first so it unlinks your account.
 
-Selling or giving it away
-  1. Back up your saves. Take out the game card and memory card. Stay on Wi-Fi.
-  2. Deregister it as your primary console in the eShop.
-  3. System Settings > System > Formatting Options > Restore Factory Settings.
+KEEPING IT (stop it watching and tracking)
+  - System Settings > Users > your profile: turn off friend/play-activity sharing you dislike.
+
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - No custom firmware here (and modchips risk a Nintendo ban).
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Back up saves to the cloud. Take out the game card and microSD (its data is NOT wiped).
+  2. Connect to Wi-Fi so the console can unlink your Nintendo Account during the wipe.
+  3. System Settings > System > Formatting Options > Initialize Console.
+  4. If it cannot reach the internet it stays your "primary console" — then also deregister at
+     https://accounts.nintendo.com > your device list.
+
+Pages and projects:
+  Initialize: https://en-americas-support.nintendo.com/app/answers/detail/a_id/22399
+
+Only your own device. One confirmation, no undo. au revoir.

@@ -1,12 +1,31 @@
-LG TV
+LG TV (WEBOS)
 
-Keeping it
-  - Settings > General > System > Additional Settings > Live Plus. Turn it off. This is what watches what you watch.
-  - Check it again every few months: updates have been reported to turn it back on.
-  - Turn off ads and voice features in the same area.
-  - Strongest option: disconnect it from the Wi-Fi and use it as a plain screen.
+LG TVs track viewing with "Live Plus" and have been caught turning it back on after updates. You can disable it, root the TV to block its telemetry at the source, or just unplug its net.
 
-Selling or giving it away
-  1. Sign out of Netflix and every other app first.
-  2. Settings > General > System > Reset to Initial Settings.
+KEEPING IT (stop it watching and tracking)
+  - Turn off Live Plus: Settings > General > System > Additional Settings > Live Plus, OFF.
+    Re-check it every few months; firmware updates have switched it back on.
+  - In the same area turn off ads and "User Agreements" you can decline.
+  - Voice: turn off the mic in the remote settings, or use the non-voice remote.
+
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - Root it (free, reversible by factory reset). RootMyTV / the faultmanager and dejavuln
+    exploits install the Homebrew Channel, which has a "Block system updates" switch and
+    lets you null-route LG's telemetry domains on the TV itself.
+    Check your exact firmware first: https://cani.rootmy.tv  then https://rootmy.tv
+    Reality check: most 2024+ firmware is already patched. If yours is patched, do NOT
+    update hoping for a fix, and fall back to the network block below.
+  - No root? Take it off Wi-Fi and use an external box, or DNS-block LG (lgtvcommon.com,
+    lgsmartad.com, nextlgsdp.com) via Pi-hole/AdGuard. See the "network" guide.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Sign out of every streaming app first.
+  2. Settings > General > System > Reset to Initial Settings. (If you rooted it, this also
+     removes root and all your changes, which is fine when selling.)
   3. Remove it from your LG account and the ThinQ app.
+
+Pages and projects:
+  RootMyTV: https://rootmy.tv   Compatibility: https://cani.rootmy.tv
+  Homebrew Channel: https://github.com/webosbrew/webos-homebrew-channel
+
+Only your own device. One confirmation, no undo. au revoir.

@@ -1,11 +1,25 @@
 ROUTER
 
-Keeping it
-  - Change the admin password, install updates, turn off remote access.
-  - Turn off "analytics" or "cloud" features in its app.
-  - Too old for updates? See if OpenWrt supports it: https://openwrt.org/toh/start
+Your router sees every device's traffic. Secure it, and if it is old or vendor-locked, replace its firmware with something that still gets updates.
 
-Selling or giving it away
-  1. Hold the small reset button for about 10 seconds. This removes your Wi-Fi password.
-  2. Remove it from its app or account.
-  3. Rented from your provider? Send it back to them, don't sell it.
+KEEPING IT (stop it watching and tracking)
+  - Change the admin password off the default (it is printed on the case / in a public list).
+  - Update the firmware, then turn ON auto-updates if offered.
+  - Turn OFF remote management / remote admin, WPS, and UPnP unless you truly need them.
+  - Turn off any vendor "cloud" or "analytics" account feature.
+
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - Replace the firmware with OpenWrt (open, still updated, far more control, no vendor cloud):
+    check your exact model at https://openwrt.org/toh/start first.
+  - Run a Pi-hole or AdGuard Home on your network and set it as the router's DNS to block ads
+    and telemetry for every device in the house at once. See the "network" guide.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Hold the recessed Reset button ~10s to wipe your Wi-Fi name, password and settings.
+  2. Remove it from any vendor app/account.
+  3. Rented from your ISP? Return it to them — do not sell it.
+
+Pages and projects:
+  OpenWrt supported devices: https://openwrt.org/toh/start
+
+Only your own device. One confirmation, no undo. au revoir.

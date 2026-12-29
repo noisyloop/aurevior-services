@@ -1,10 +1,27 @@
 ROKU PLAYER OR TV
 
-Keeping it
-  - Settings > Privacy > Smart TV Experience. Untick "Use info from TV inputs". TVs only, and only on the TV itself.
-  - Settings > Privacy > Advertising. Turn off personalised ads.
-  - Settings > Privacy > Microphone. Block it.
+Roku tracks what you watch (ACR) and sells ads. Roku is locked, so the fixes are its own privacy switches plus a network block.
 
-Selling or giving it away
-  1. Settings > System > Advanced system settings > Factory reset.
-  2. Remove it from your account: https://my.roku.com
+KEEPING IT (stop it watching and tracking)
+  - ACR off (TVs): Settings > Privacy > Smart TV Experience > untick "Use info from TV inputs".
+  - Ads: Settings > Privacy > Advertising > "Limit ad tracking" ON.
+  - Mic: Settings > Privacy > Microphone > Channel Microphone Access > Never allow.
+
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - No custom firmware exists for Roku. If you want it quiet, take it off the internet, or
+    DNS-block Roku telemetry (logs.roku.com, scribe.logs.roku.com, etc) with Pi-hole/AdGuard
+    and redirect port 53 at the router (Roku hardcodes DNS). See the "network" guide.
+  - Simplest of all: unplug the Roku and use a box you trust.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Sign in details for your apps will be wiped; have them handy.
+  2. Settings > System > Advanced system settings > Factory reset (on a TV: "Factory reset
+     everything"). Or hold the pinhole/Reset button ~10-12s if it is unresponsive.
+  3. Unlink it: https://my.roku.com > My devices > the device > Remove device from account.
+  4. If the TV is tied to someone else's Roku account, you need their login to re-activate it.
+
+Pages and projects:
+  Reset: https://support.roku.com/article/factory-reset-your-roku-tv-player-or-projector
+  Unlink: https://support.roku.com/article/remove-a-device-from-your-account
+
+Only your own device. One confirmation, no undo. au revoir.

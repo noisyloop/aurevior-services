@@ -1,13 +1,25 @@
 PLAYSTATION 4 OR 5
 
-Keeping it
-  - Settings > Users and Accounts > Privacy. Limit data to what is required.
-  - PS5: press the mute button on the controller. It has a mic built in.
+The DualSense has a built-in mic; a reset wipes the console but you must deactivate it first.
 
-Selling or giving it away
-  1. Back up your saves. Take the disc out.
-  2. Turn off console sharing (PS4: deactivate as your primary console).
-  3. PS5: Settings > System > System Software > Reset Options > Reset Your Console.
-  4. PS4: Settings > Initialization > Initialize PS4 > Full.
+KEEPING IT (stop it watching and tracking)
+  - Settings > Users and Accounts > Privacy: set sharing to what you want.
+  - PS5: the controller has a mute button with a mic — press it, or unplug a headset.
 
-Maker or official page: https://www.playstation.com/en-hr/support/hardware/transfer-dispose-console/
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - No custom firmware for a current, updated PlayStation.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Back up saves (PS Plus cloud or USB). Take any disc out. Sync trophies.
+  2. Deactivate: PS5 resetting from the console handles account sharing; on PS4 also do
+     Settings > Account Management > Activate as Primary PS4 > Deactivate if you keep the
+       acct.
+  3. If you no longer have the console: account.sonyentertainmentnetwork.com > Security >
+     Deactivate all devices (once every 6 months).
+  4. PS5: Settings > System > System Software > Reset Options > Reset Your Console.
+  5. PS4: Settings > Initialization > Initialize PS4 > Full.
+
+Pages and projects:
+  Dispose/transfer: https://www.playstation.com/en-us/support/hardware/transfer-dispose-console/
+
+Only your own device. One confirmation, no undo. au revoir.

@@ -1,16 +1,36 @@
 WINDOWS PC
 
-Keeping it
-  - Uninstall junk: Settings > Apps > Installed apps.
+Windows phones home by default and ships with ads, Copilot and Recall. All of it comes off.
+
+KEEPING IT (stop it watching and tracking)
+  - Fastest clean-up: Win11Debloat (open source, PowerShell). It strips preinstalled junk,
+    turns off telemetry, and removes Copilot, Recall and Click to Do. Read it, then run it.
+    https://github.com/Raphire/Win11Debloat
+  - By hand: Settings > Privacy & security. Turn off every "let apps/Windows..." toggle,
+    Diagnostic data to "Required only", and Tailored experiences off. Note: Home and Pro
+    cannot fully disable diagnostics by policy; only Enterprise/Education can.
   - Mic and camera: Settings > Privacy & security > Microphone, then Camera. Turn access off.
-  - Tracking: Settings > Privacy & security. Turn off ad and optional diagnostic options. Home and Pro still send basic diagnostics.
-  - Clean out caches and history: BleachBit, https://www.bleachbit.org
+  - Use a local account, not a Microsoft one: it stops most cloud sync at the source.
+  - Leftover caches and history: BleachBit. https://www.bleachbit.org
 
-Selling or giving it away
-  1. Back up your files. Sign out of your browser and apps.
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - Done with Windows entirely? The nuke mode installs Debian, or follow the Linux guide.
+  - Keeping Windows but want it quiet for good: set your DNS to a Pi-hole/AdGuard (see the
+    "network" guide) so telemetry that survives the toggles still goes nowhere.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Back up your files. Sign out of your browser, OneDrive and apps.
   2. Settings > System > Recovery > Reset this PC > Remove everything.
-  3. Choose Change settings and turn on "Clean data". It takes longer and makes files harder to recover.
-  4. Remove the PC from your Microsoft account: https://account.microsoft.com/devices
-  5. Very sensitive files on it? Take the drive out and keep it, or destroy it.
+  3. Pick "Change settings" and turn ON "Clean data". Slower, but it overwrites free space.
+  4. Microsoft warns this still does NOT meet government/industry erasure standards. For a
+     sensitive drive, do better: an SSD's own secure erase (maker tool, or the nuke mode),
+     or from a boot USB run  diskpart > select disk N > clean all  (overwrites everything).
+  5. Remove the PC from your account: https://account.microsoft.com/devices
+  6. Encrypted with BitLocker? Keep your recovery key until the wipe is done.
+  7. Truly sensitive? Pull the drive and keep or destroy it. A chip can't leak if it's gone.
 
-Maker or official page: https://support.microsoft.com/en-us/help/4026602/
+Pages and projects:
+  Win11Debloat: https://github.com/Raphire/Win11Debloat
+  Reset / clean data: https://support.microsoft.com/en-us/windows/reset-your-pc-0ef73740-b927-549b-b7c9-e6f2b48d275e
+
+Only your own device. One confirmation, no undo. au revoir.

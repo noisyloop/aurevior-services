@@ -1,10 +1,24 @@
-SMARTWATCH OR FITNESS BAND
+SMARTWATCH / FITNESS BAND
 
-Keeping it
-  - Apple Watch: Settings > Privacy & Security. Turn off mic access and analytics.
-  - Others: use the maker's app to turn off location, mic and health sharing.
+Watches hold health, location and sometimes payment data, and may carry an activation lock.
 
-Selling or giving it away
-  1. Apple Watch: with both nearby, iPhone Watch app > All Watches > the (i) > Unpair. This erases it and removes the lock. Remove the phone plan too.
-  2. Others: factory reset it on the watch, then remove it in its app.
-  3. Delete your health data in the app if you are closing the account.
+KEEPING IT (stop it watching and tracking)
+  - Apple Watch: Settings > Privacy & Security — turn off mic access and analytics.
+  - Others: in the phone app, turn off location, mic and health-data sharing.
+
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - No custom firmware worth it on mainstream watches (Pebble/PineTime aside).
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Apple Watch: keep it next to its iPhone, open the Watch app > All Watches > (i) > Unpair.
+     That erases it AND removes Activation Lock, and offers to drop the cellular plan.
+  2. Fitbit: Settings > (About/Device Info) > Clear User Data / Factory Reset, then remove it
+     from your account in the app.
+  3. Galaxy/Wear OS: Galaxy Wearable app > Watch settings > General > Reset; unpair Bluetooth.
+  4. Garmin: sync to Garmin Connect first, then "Delete Data and Reset Settings" on the watch.
+  5. Delete your health data in the app if you are closing the account.
+
+Pages and projects:
+  Apple Watch: https://support.apple.com/en-us/108252
+
+Only your own device. One confirmation, no undo. au revoir.
