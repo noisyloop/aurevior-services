@@ -1,0 +1,9 @@
+FIRE TV STICK, BOX OR TELEVISION
+
+Keeping it
+  - Settings > Preferences > Privacy Settings. Turn off Device Usage Data, Collect App and Over-the-Air Usage, and Interest-based Ads.
+  - Voice remote: it listens when you hold the button. Take the batteries out if you want to be sure.
+
+Selling or giving it away
+  1. Settings > My Fire TV > Reset to Factory Defaults.
+  2. Remove it from your Amazon account: Amazon > Account > Devices > Deregister.

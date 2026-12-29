@@ -1,0 +1,9 @@
+SONOS SPEAKER
+
+Keeping it
+  - Tap the mic button until its light goes out. Newer models also have a switch on the back.
+  - Remove the voice assistant in the Sonos app.
+
+Selling or giving it away
+  1. Factory reset it to erase your data. The buttons differ by model: see https://support.sonos.com
+  2. It can stay listed on your account until the new owner registers it.

@@ -1,0 +1,9 @@
+ROBOT VACUUM
+
+Keeping it
+  - Turn off cloud maps and camera features in its app if it lets you.
+  - It can often clean from its button with no Wi-Fi at all.
+
+Selling or giving it away
+  1. Delete the home maps in the app. They are a floor plan of your home.
+  2. Remove it from the app, then factory reset it.

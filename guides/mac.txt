@@ -1,0 +1,15 @@
+MAC
+
+Keeping it
+  - Mic and camera: System Settings > Privacy & Security > Microphone, then Camera. Turn apps off.
+  - Tracking: same screen, Analytics & Improvements and Apple Advertising. All off.
+  - Turn Siri off in System Settings.
+  - Apple's built-in apps can't be deleted.
+
+Selling or giving it away
+  1. Back up your files.
+  2. Apple silicon or T2 chip, macOS 12 or later: System Settings > General > Transfer or Reset > Erase All Content and Settings. It signs you out and removes the lock for you.
+  3. Older Mac: sign out of iCloud and Messages, turn off Find My, then erase the disk and reinstall macOS. Apple's page below has the steps.
+  4. When it greets you like a new Mac, press Command-Q to shut it down.
+
+Maker or official page: https://support.apple.com/102773

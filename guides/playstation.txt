@@ -1,0 +1,13 @@
+PLAYSTATION 4 OR 5
+
+Keeping it
+  - Settings > Users and Accounts > Privacy. Limit data to what is required.
+  - PS5: press the mute button on the controller. It has a mic built in.
+
+Selling or giving it away
+  1. Back up your saves. Take the disc out.
+  2. Turn off console sharing (PS4: deactivate as your primary console).
+  3. PS5: Settings > System > System Software > Reset Options > Reset Your Console.
+  4. PS4: Settings > Initialization > Initialize PS4 > Full.
+
+Maker or official page: https://www.playstation.com/en-hr/support/hardware/transfer-dispose-console/

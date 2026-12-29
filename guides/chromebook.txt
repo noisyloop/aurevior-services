@@ -1,0 +1,13 @@
+CHROMEBOOK
+
+Keeping it
+  - Mic and camera: Settings > Privacy and security. Turn both off. Some models have a camera switch on the side.
+  - Delete what Google saved about you: https://myactivity.google.com
+
+Selling or giving it away
+  1. Copy off anything in Downloads. It will be erased.
+  2. Sign out. Press Ctrl + Alt + Shift + R, choose Restart, then Powerwash, then Continue.
+  3. Stop at the welcome screen. Don't sign in again: the first account to sign in becomes the owner.
+  4. A work or school Chromebook can't be reset by you. Give it back to them.
+
+Maker or official page: https://support.google.com/chromebook/answer/183084

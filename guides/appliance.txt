@@ -1,0 +1,9 @@
+FRIDGE, WASHER, THERMOSTAT, BULB OR PLUG
+
+Keeping it
+  - It almost certainly works without Wi-Fi. Disconnect it.
+  - Change your Wi-Fi password if it will not let go.
+
+Selling or giving it away
+  1. Remove it in its app, then factory reset it. Check the manual for the buttons.
+  2. Leaving a thermostat or lock in a house you sold? Reset it, and make sure your access is gone too.

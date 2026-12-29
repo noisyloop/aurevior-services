@@ -1,0 +1,11 @@
+ROUTER
+
+Keeping it
+  - Change the admin password, install updates, turn off remote access.
+  - Turn off "analytics" or "cloud" features in its app.
+  - Too old for updates? See if OpenWrt supports it: https://openwrt.org/toh/start
+
+Selling or giving it away
+  1. Hold the small reset button for about 10 seconds. This removes your Wi-Fi password.
+  2. Remove it from its app or account.
+  3. Rented from your provider? Send it back to them, don't sell it.

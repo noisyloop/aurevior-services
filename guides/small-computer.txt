@@ -1,0 +1,9 @@
+RASPBERRY PI, STEAM DECK AND OTHER SMALL COMPUTERS
+
+Keeping it
+  - Raspberry Pi: camera and mic are add-ons. Unplug them.
+  - Steam Deck: Settings > Privacy in Steam. The mic can be muted in quick settings.
+
+Selling or giving it away
+  1. Raspberry Pi: keep the memory card. That is where your data is.
+  2. Steam Deck: Settings > System > Factory Reset. Take the memory card out.

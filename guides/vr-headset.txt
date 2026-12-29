@@ -1,0 +1,9 @@
+META QUEST HEADSET
+
+Keeping it
+  - Settings > Privacy. Turn off app access to the mic and cameras, and data sharing.
+  - Cover it or switch it fully off when you are not using it. It has cameras facing your room.
+
+Selling or giving it away
+  1. Meta Horizon app > your headset > Factory Reset.
+  2. Remove it from your Meta account.

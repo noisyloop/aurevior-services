@@ -1,0 +1,10 @@
+PRINTER
+
+Keeping it
+  - Turn off usage data sharing and cloud printing in its settings.
+
+Selling or giving it away
+  1. Take out paper, and any memory card or USB stick. Check the scanner glass.
+  2. Restore factory defaults from its settings menu.
+  3. Remove it from its app or account, and cancel any ink subscription.
+  4. Office copiers often have a hard drive full of old scans. Wipe or remove it.

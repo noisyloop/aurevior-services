@@ -1,0 +1,9 @@
+APPLE TV
+
+Keeping it
+  - Settings > General > Privacy & Security. Turn off tracking and analytics.
+  - Turn Siri off in Settings > General.
+
+Selling or giving it away
+  1. Settings > System > Reset.
+  2. Check it has gone from https://icloud.com/find

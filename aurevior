@@ -15,6 +15,10 @@ Android phone, tablet or TV on a USB cable (run from a Linux or Mac computer):
 iPhone or iPad (reads and guides only, works without a cable too):
 ./aurevior iphone nuke                  every current way to erase it before selling
 ./aurevior iphone bleach                turn off mic, camera, ads and tracking
+
+Everything else, from TVs to cars:
+./aurevior guide                        list the guides
+./aurevior guide echo                   read one
 U
 }
 MODE=${1:-}; DESKTOP=1; [[ ${2:-} == --no-desktop ]] && DESKTOP=0
@@ -22,6 +26,13 @@ if [[ $MODE == android ]]; then
   KEEP_MIC=0; [[ ${3:-} == --keep-mic ]] && KEEP_MIC=1
   case ${2:-}${3:+ $3} in bleach|"bleach --keep-mic"|nuke) ;; *) usage; exit 2 ;; esac
   . "$HERE/android/android.sh"; in_the_open; "android_$2"; exit
+fi
+if [[ $MODE == guide ]]; then
+  f=$HERE/guides/${2:-}.txt
+  if [[ ${2:-} =~ ^[a-z-]+$ && -f $f ]]; then cat "$f"; aurevoir; exit; fi
+  [[ -z ${2:-} ]] || cant "find a guide for \"$2\". These exist:"
+  for f in "$HERE"/guides/*.txt; do n=${f##*/}; printf '   %-16s %s\n' "${n%.txt}" "$(head -1 "$f")"; done
+  [[ -z ${2:-} ]]; exit
 fi
 if [[ $MODE == iphone ]]; then
   case ${2:-} in bleach|nuke) ;; *) usage; exit 2 ;; esac
