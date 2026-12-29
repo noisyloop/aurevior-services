@@ -16,6 +16,13 @@ sudo ./aurevior verify              # check mic and camera for a pulse
 ./aurevior android nuke                # get it ready to sell: sign out, then erase
 ```
 
+**iPhone or iPad.** Reads and guides only. Works without a cable; with one and [libimobiledevice](https://libimobiledevice.org) it also checks your model and Find My:
+
+```
+./aurevior iphone nuke                 # every current way to erase it before selling
+./aurevior iphone bleach               # turn off mic, camera, ads and tracking
+```
+
 It shows you the device, you type its name, it goes. It refuses to run over SSH, from a pipe or from cron.
 
 ## Selling or giving away an old computer?
@@ -25,7 +32,7 @@ You may not need this tool.
 - **Keeping it, just want it cleaner:** [BleachBit](https://www.bleachbit.org) clears caches, history and leftovers on Windows and Linux. It doesn't erase a whole computer for sale.
 
 ## Where it stands
-Linux and Android have code. Everything else below is a plan.
+Linux, Android and iPhone have code. Everything else below is a plan.
 
 | Status | Meaning |
 |---|---|
@@ -57,9 +64,9 @@ The plan is a starting point, not a promise. Each command gets checked against o
 |---|---|---|
 | Android phone or tablet | **New** | **New**: walks you through a safe erase. Points to LineageOS |
 | Amazon Fire tablet | Partial | Partial: few models unlock |
-| iPhone X and older | Guide only | Planned: erase, then show jailbreak and Linux options |
-| iPhone XR, XS and newer | Guide only | Planned: erase. No Linux |
-| iPad | Guide only | Planned: erase. Linux options on some old models |
+| iPhone X and older | **New**, guide only | **New**, guide only: erase, then jailbreak and Linux options |
+| iPhone XR, XS and newer | **New**, guide only | **New**, guide only: erase. No Linux |
+| iPad | **New**, guide only | **New**, guide only: erase. Jailbreak on some old models |
 | E-reader (Kindle, Kobo) | Partial | Guide only: factory reset |
 
 ### TVs and streaming
@@ -118,9 +125,18 @@ Missing one? Open an issue with the make and model.
 - Turning write protection off can mean opening the case or using a special cable.
 - Full ROM is for Intel and AMD models only. ARM Chromebooks stop at Powerwash.
 
-### iPhone
-- Erase it. Apple allows nothing deeper on newer models.
-- iPhone X and older: show the jailbreak and Linux options. postmarketOS boots on the iPhone 7, 8 and X, but it's an experiment, not a daily phone.
+### iPhone and iPad
+Current ways to erase one:
+
+| Situation | Method |
+|---|---|
+| You have it and know the passcode | Settings > General > Transfer or Reset > Erase All Content and Settings. [The best one](https://support.apple.com/109511): destroys the encryption keys and turns off Activation Lock |
+| Forgot the passcode, iOS 15.2 or later | [Reset from the lock screen](https://support.apple.com/118430) |
+| Forgot it, older iOS | Recovery mode, then Restore from a computer. Still asks for your Apple Account if Find My was on |
+| You don't have it any more | [icloud.com/find](https://icloud.com/find) |
+
+- aurevior never erases an iPhone itself. Apple's own erase is better than anything a script could add.
+- iPhone X and older: it also shows the jailbreak and Linux options. postmarketOS boots on the iPhone 7, 8 and X, but it's an experiment, not a daily phone.
 
 ## Rules for every device
 - Only devices you own, in front of you.
@@ -160,7 +176,7 @@ Boot a Debian live USB and run it from there. It won't erase the disk it's runni
 - Then installs Debian without camera or mic drivers, and prints a login with a one-time password.
 
 ## Tests
-`tests/killav_test.sh` and `tests/android_test.sh` run anywhere in seconds, on fakes. The real tests boot throwaway VMs with fake disks:
+`tests/killav_test.sh`, `tests/android_test.sh` and `tests/iphone_test.sh` run anywhere in seconds, on fakes. The real tests boot throwaway VMs with fake disks:
 
 ```
 python3 tests/vm/mirror.py WORK/cache &
