@@ -11,6 +11,10 @@ sudo ./aurevior verify              check mic and camera for a pulse
 Android phone, tablet or TV on a USB cable (run from a Linux or Mac computer):
 ./aurevior android bleach [--keep-mic]  delete the junk, switch off mic and camera
 ./aurevior android nuke                 get it ready to sell: sign out, then erase
+
+iPhone or iPad (reads and guides only, works without a cable too):
+./aurevior iphone nuke                  every current way to erase it before selling
+./aurevior iphone bleach                turn off mic, camera, ads and tracking
 U
 }
 MODE=${1:-}; DESKTOP=1; [[ ${2:-} == --no-desktop ]] && DESKTOP=0
@@ -18,6 +22,10 @@ if [[ $MODE == android ]]; then
   KEEP_MIC=0; [[ ${3:-} == --keep-mic ]] && KEEP_MIC=1
   case ${2:-}${3:+ $3} in bleach|"bleach --keep-mic"|nuke) ;; *) usage; exit 2 ;; esac
   . "$HERE/android/android.sh"; in_the_open; "android_$2"; exit
+fi
+if [[ $MODE == iphone ]]; then
+  case ${2:-} in bleach|nuke) ;; *) usage; exit 2 ;; esac
+  . "$HERE/iphone/iphone.sh"; "iphone_$2"; exit
 fi
 case $MODE in bleach|nuke|verify) ;; *) usage; exit 2 ;; esac
 [[ $(uname -s) == Linux ]] || die "Only Linux so far. The rest is coming."
