@@ -1,9 +1,25 @@
 ROBOT VACUUM
 
-Keeping it
-  - Turn off cloud maps and camera features in its app if it lets you.
-  - It can often clean from its button with no Wi-Fi at all.
+A robot vacuum holds a map of the inside of your home and usually streams it to a vendor cloud. You can often cut the cloud off completely and run it locally.
 
-Selling or giving it away
-  1. Delete the home maps in the app. They are a floor plan of your home.
-  2. Remove it from the app, then factory reset it.
+KEEPING IT (stop it watching and tracking)
+  - In the app, turn off any camera/AI and cloud-map features it lets you.
+  - Most robots still clean from their own button with no Wi-Fi at all — so disconnect it.
+
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - Root it and run Valetudo: a local-only replacement for the vendor cloud, controlled from a
+    web page on your LAN. No app, no account, the map never leaves your network.
+    https://valetudo.cloud  (check the supported-robots list — it is exact).
+    Dreame models are usually easiest (a USB-UART adapter, little disassembly). Roborock
+    needs full disassembly and breaks warranty seals. Do it on a factory-new robot that has
+    never touched the vendor cloud, per Valetudo's docs.
+  - This is the clean fix: a de-clouded vacuum cannot upload a map it has nowhere to send.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Delete the saved home maps in the app — that is the floor plan of your home.
+  2. Remove the robot from the app/account, then factory reset the robot (button combo varies).
+
+Pages and projects:
+  Valetudo + supported robots: https://valetudo.cloud/pages/general/supported-robots.html
+
+Only your own device. One confirmation, no undo. au revoir.

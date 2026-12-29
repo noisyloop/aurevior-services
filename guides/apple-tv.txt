@@ -1,9 +1,17 @@
 APPLE TV
 
-Keeping it
-  - Settings > General > Privacy & Security. Turn off tracking and analytics.
-  - Turn Siri off in Settings > General.
+Apple TV collects less than most boxes, and it is locked, so this is switches plus a reset.
 
-Selling or giving it away
-  1. Settings > System > Reset.
-  2. Check it has gone from https://icloud.com/find
+KEEPING IT (stop it watching and tracking)
+  - Settings > General > Privacy. Turn off "Share Analytics" and "Improve Siri & Dictation".
+  - Settings > General > Privacy > Tracking: turn off "Allow Apps to Ask to Track".
+  - Turn off "Share with TV Providers" if you do not use a cable login.
+
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - No jailbreak is worthwhile here. If you want it silent, it behaves well on a network block.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Settings > System > Reset (Reset, not "Reset and Update", if you want it offline after).
+  2. Confirm it left your account: https://appleid.apple.com (or the Apple TV app > devices).
+
+Only your own device. One confirmation, no undo. au revoir.

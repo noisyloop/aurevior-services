@@ -51,9 +51,11 @@ Linux, Android and iPhone have code. Most other devices have a guide.
 | iPhone, iPad | **New**: guide | **New**: checks it, then you erase it |
 
 ### Ones with a guide
-Each is a short page: how to stop it listening and tracking, and how to wipe it before you let it go. Read them here, or run `./aurevior guide` for the list. Nothing to install and nothing gets changed.
+Each is a full page with three parts: **stop it watching and tracking**, **free it** (root it, replace the firmware, cut the cloud, where that exists), and **wipe it before you sell it**. Read them here, or run `./aurevior guide` for the list and `./aurevior guide <name>` for one. Nothing is installed and nothing on your device is changed; it is instructions.
 
-The rule for all of them: **remove it from your account, then factory reset it.** A reset alone can leave it tied to you.
+Two rules run through all of them:
+- **To stop the spying, the surest fix is to own the software.** Rooting your own LG TV, flashing [Thingino](https://thingino.com) on your own camera, running [Valetudo](https://valetudo.cloud) on your own vacuum or [ESPHome](https://esphome.io) on your own plug makes it physically unable to phone home. Where that is not possible, block it at the network ([Pi-hole](https://pi-hole.net)).
+- **To sell it, remove it from your account first, then factory reset.** A reset alone can leave it locked to you, or leave your data recoverable.
 
 **Computers**
 - [Windows PC](guides/windows.txt)
@@ -85,6 +87,9 @@ The rule for all of them: **remove it from your account, then factory reset it.*
 - [Meta Quest headset](guides/vr-headset.txt)
 - [Smartwatch or fitness band](guides/watch.txt)
 - [Amazon Fire tablet or Kindle](guides/fire-tablet.txt)
+
+**Block what you cannot uninstall**
+- [Whole-home tracker blocking (Pi-hole / AdGuard)](guides/network.txt)
 
 **Home and car**
 - [Router](guides/router.txt)

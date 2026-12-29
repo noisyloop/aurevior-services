@@ -1,9 +1,27 @@
-FRIDGE, WASHER, THERMOSTAT, BULB OR PLUG
+SMART PLUG, BULB, FRIDGE, WASHER, THERMOSTAT
 
-Keeping it
-  - It almost certainly works without Wi-Fi. Disconnect it.
-  - Change your Wi-Fi password if it will not let go.
+Most of these are a cheap Wi-Fi chip talking to a vendor cloud. Many can be flashed to run locally, and all of them work better with no account at all.
 
-Selling or giving it away
-  1. Remove it in its app, then factory reset it. Check the manual for the buttons.
-  2. Leaving a thermostat or lock in a house you sold? Reset it, and make sure your access is gone too.
+KEEPING IT (stop it watching and tracking)
+  - It almost certainly does its basic job offline. Take it off Wi-Fi and see what you lose.
+  - In the app, turn off data sharing and any "cloud"/"remote" features you do not use.
+
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - Flash it to local control (common Tuya/Smart Life gear with Beken BK72xx chips):
+    tuya-cloudcutter swaps the device's keys so it can never reach Tuya's cloud, over the
+    air, no soldering. Then flash ESPHome (via LibreTiny) or OpenBeken for local control.
+    https://github.com/tuya-cloudcutter/tuya-cloudcutter
+    ESP-based gear instead takes Tasmota or ESPHome directly: https://tasmota.github.io
+  - Run them through Home Assistant and nothing touches a vendor server again.
+  - Check the chip before buying/flashing — recent devices sometimes swap to unsupported chips.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Remove it in the app, then factory reset it (manual has the button sequence).
+  2. Change your Wi-Fi password if a device refuses to let go of the credentials.
+  3. Leaving a thermostat/lock in a house you sold? Reset it AND confirm your app access is gone.
+
+Pages and projects:
+  Cloudcutter: https://github.com/tuya-cloudcutter/tuya-cloudcutter
+  Tasmota: https://tasmota.github.io   ESPHome: https://esphome.io
+
+Only your own device. One confirmation, no undo. au revoir.

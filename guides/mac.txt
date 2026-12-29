@@ -1,15 +1,33 @@
 MAC
 
-Keeping it
-  - Mic and camera: System Settings > Privacy & Security > Microphone, then Camera. Turn apps off.
-  - Tracking: same screen, Analytics & Improvements and Apple Advertising. All off.
-  - Turn Siri off in System Settings.
-  - Apple's built-in apps can't be deleted.
+macOS seals its own system, so you cannot delete its built-in apps. You can gut the tracking, and on your own Mac you can erase it clean or put Linux on it.
 
-Selling or giving it away
+KEEPING IT (stop it watching and tracking)
+  - Mic and camera: System Settings > Privacy & Security > Microphone, then Camera. Apps off.
+  - Analytics & Improvements: all off. Apple Advertising: Personalized Ads off.
+  - Siri: System Settings > Apple Intelligence & Siri. Turn off "Listen for". 
+  - Spotlight: turn off Siri Suggestions so searches stop leaving the machine.
+
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - Want Linux instead of macOS, on Apple Silicon (M1/M2/M3)? Asahi Linux. M1/M2 are solid;
+    M3 is official but GPU acceleration, sleep and HDMI still lag. Installs alongside macOS.
+    https://asahilinux.org  (run its installer from a Terminal in macOS)
+  - Old Intel Mac Apple dropped? OpenCore Legacy Patcher keeps it on current macOS, or just
+    install any Linux. A T2 Intel Mac takes Linux too, with some driver work.
+  - None of this needs a jailbreak: Apple Silicon lets you run your own OS by design.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
   1. Back up your files.
-  2. Apple silicon or T2 chip, macOS 12 or later: System Settings > General > Transfer or Reset > Erase All Content and Settings. It signs you out and removes the lock for you.
-  3. Older Mac: sign out of iCloud and Messages, turn off Find My, then erase the disk and reinstall macOS. Apple's page below has the steps.
-  4. When it greets you like a new Mac, press Command-Q to shut it down.
+  2. Apple Silicon or T2 chip, macOS 12+: System Settings > General > Transfer or Reset >
+     Erase All Content and Settings. It signs you out of iCloud and turns off Activation
+     Lock for you, and wipes by destroying the encryption key. This is the clean one.
+  3. Older Intel Mac: sign out of iCloud, Messages and iTunes; erase the disk in Disk Utility
+     from Recovery; reinstall macOS; reset NVRAM. (Full steps on Apple's page.)
+  4. At the hello screen, press Command-Q to leave it boxed-fresh for the next owner.
 
-Maker or official page: https://support.apple.com/102773
+Pages and projects:
+  Erase: https://support.apple.com/102773
+  Asahi Linux: https://asahilinux.org
+  OpenCore Legacy Patcher: https://dortania.github.io/OpenCore-Legacy-Patcher/
+
+Only your own device. One confirmation, no undo. au revoir.

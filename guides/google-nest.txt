@@ -1,14 +1,26 @@
-GOOGLE NEST OR HOME SPEAKER, DISPLAY OR CAMERA
+GOOGLE NEST / HOME SPEAKER, DISPLAY OR CAMERA
 
-Keeping it
-  - Speaker or display: slide the mic switch off. Turn camera off on a Hub Max.
-  - Delete your recordings: https://myactivity.google.com
-  - Strongest option: unplug it.
+A Nest device is a Google microphone or camera. Mute it, delete what it recorded, and remove it from your account before it leaves.
 
-Selling or giving it away
-  1. Save any camera footage you want. Removing a camera deletes its history for good.
-  2. Google Home app > hold the device's tile > Settings > Remove device.
-  3. Then factory reset it. Google's page below shows the button for each model.
-  4. Cancel Nest Aware if you pay for it.
+KEEPING IT (stop it watching and tracking)
+  - Speakers/displays: slide the mic switch off (lights go orange). Hub Max has a camera too.
+  - Delete your history: https://myactivity.google.com (filter to Assistant).
+  - Cameras: review and delete clips in the Home app before doing anything else.
 
-Maker or official page: https://support.google.com/googlehome/answer/7073477
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - Nest hardware is locked; there is no custom firmware. The privacy play is the mute switch
+    plus a network block, or retire it. (Old Chromecast/Google TV boxes are a different
+    story — see the "android-tv" guide.)
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Cameras: save any footage you want — removing a camera permanently deletes its history.
+  2. Google Home app: hold the device tile > Settings (gear) > Remove device.
+  3. For a camera, wait until its light pulses blue before you unplug it, then factory reset.
+  4. Speakers/displays: factory reset (Google's page lists the hold-times per model).
+  5. Cancel any Nest Aware / Google Home Premium subscription.
+
+Pages and projects:
+  Reset: https://support.google.com/googlehome/answer/7073477
+  Remove: https://support.google.com/googlehome/answer/9293132
+
+Only your own device. One confirmation, no undo. au revoir.

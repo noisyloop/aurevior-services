@@ -1,9 +1,18 @@
-SMART TOY
+SMART TOY / BABY MONITOR
 
-Keeping it
-  - Turn it off or take the battery out when it is not being played with.
-  - Delete recordings in its app, and use a nickname, not your child's real name.
+Internet-connected toys and monitors have been breached repeatedly; treat them as a camera/mic.
 
-Selling or giving it away
-  1. Delete recordings and the child profile in the app, then delete the account.
-  2. Factory reset it. No reset option? Do not pass it on.
+KEEPING IT (stop it watching and tracking)
+  - Change the password and turn on 2FA if offered. Check for shared access and remove strangers.
+  - Use a nickname, never the child's real name/birthday, in the app.
+  - Power it off or pull the battery when it is not actively in use.
+
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - If it is a cheap Wi-Fi cam inside, it may take Thingino (see the "camera" guide). Otherwise
+    the network block (see "network" guide) stops it uploading.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Delete recordings and the child's profile in the app, then delete the account.
+  2. Factory reset the toy. If it has no reset and no way to wipe it, do not pass it on.
+
+Only your own device. One confirmation, no undo. au revoir.

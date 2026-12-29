@@ -1,13 +1,29 @@
-SAMSUNG TV
+SAMSUNG TV (TIZEN)
 
-Keeping it
-  - Settings > Terms & Privacy > Viewing Information Services. Turn it off. This is what watches what you watch.
-  - Same menu: turn off interest-based ads and voice recognition.
-  - Strongest option: disconnect it from the Wi-Fi and use it as a plain screen.
+Samsung TVs watch what you watch with ACR ("Viewing Information Services") and show ads on the home screen. You can switch the spying off; to stop it for good, cut its internet.
 
-Selling or giving it away
-  1. Sign out of Netflix and every other app first.
-  2. Settings > General > Reset. The PIN is usually 0000.
-  3. Remove it from your Samsung account and the SmartThings app.
+KEEPING IT (stop it watching and tracking)
+  - Kill ACR: Settings > All Settings > Terms & Privacy > Privacy Choices > Viewing
+    Information Services. Turn it OFF. This is the one that fingerprints your screen.
+    Same menu: turn off Interest-Based Ads and any voice/Bixby data.
+  - Note: Samsung says even with ACR off the TV still collects some data (apps opened, etc).
+  - Voice: unplug or unpair the mic remote if you never use voice.
 
-Maker or official page: https://www.samsung.com/us/support/answer/ANS10010616/
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - The real fix: take it off the internet and feed it media from a box you control (an Apple
+    TV, a Shield, a mini PC with Kodi/Plex). A Samsung TV with no network is just a panel.
+  - If you keep it online, point the whole house DNS at a Pi-hole/AdGuard and block Samsung's
+    ad/telemetry domains (samsungads.com, samsungacr.com, etc). See the "network" guide.
+    Samsung hardcodes fallback DNS, so you must redirect port 53 at the router too.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Sign out of Netflix and every streaming app first; a reset may not clear their logins.
+  2. Settings > General & Privacy > Reset. Default PIN is 0000.
+  3. For account traces: Settings > Support > Device Care > Self Diagnosis > Reset Smart Hub.
+  4. Remove the TV from your Samsung account and the SmartThings app.
+
+Pages and projects:
+  ACR explainer: https://www.samsung.com/us/support/answer/ANS10010616/
+  Reset: https://www.samsung.com/us/support/answer/ANS10005248/
+
+Only your own device. One confirmation, no undo. au revoir.

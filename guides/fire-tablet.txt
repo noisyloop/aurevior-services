@@ -1,11 +1,33 @@
-AMAZON FIRE TABLET OR KINDLE
+AMAZON FIRE TABLET / KINDLE
 
-Keeping it
-  - Tablet: Settings > Security & Privacy. Turn off usage data and ads. Turn Alexa off in Settings.
-  - Kindle: switch on airplane mode when you are not downloading books.
+Fire tablets are locked-down Android full of Amazon services; Kindles phone home and show ads. Both can be freed.
 
-Selling or giving it away
-  1. Take out the memory card if it has one.
-  2. Tablet: Settings > Device Options > Reset to Factory Defaults.
-  3. Kindle: Settings > Device Options > Reset.
-  4. Remove it from your Amazon account: Amazon > Account > Devices > Deregister.
+KEEPING IT (stop it watching and tracking)
+  - Fire tablet: Settings > Security & Privacy — turn off "Device Usage Data" and ads;
+    Settings > Apps > Amazon app settings to disable what you can. Turn Alexa off in
+      Settings.
+  - Kindle: Settings > turn off "Special Offers" ads if you paid to remove them; use airplane
+    mode except when you are actually buying a book.
+
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - Fire tablet: debloat over ADB (same idea as Fire TV), or on many models install the Google
+    Play Store manually; some older models have LineageOS. Check XDA for your model.
+  - Kindle: jailbreak it (legal for your own device) to kill ads, block updates and run KOReader
+    (a far better reader, sideload your own books, no Amazon). The method depends on
+      firmware:
+    - 5.16.4 to 5.18.0.2:  WinterBreak
+    - 5.18.1 and up:       AdBreak (needs a PC and cable; not Scribe/Colorsoft)
+    - newest firmware:     Nosebleed
+    Start at https://kindlemodding.org — it has the current firmware-to-method table.
+    Block OTA updates right after (the guides show how) or Amazon will patch the jailbreak.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Take out any microSD card.
+  2. Fire tablet: Settings > System > Reset to Factory Defaults.
+  3. Kindle: Settings > Device Options > Reset. Both deregister the device on reset.
+  4. Confirm: Amazon > Content & Devices > Devices.
+
+Pages and projects:
+  Kindle jailbreak (firmware table): https://kindlemodding.org
+
+Only your own device. One confirmation, no undo. au revoir.

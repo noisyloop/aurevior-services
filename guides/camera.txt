@@ -1,12 +1,32 @@
-DOORBELL, SECURITY CAMERA OR BABY MONITOR
+DOORBELL / SECURITY CAMERA / BABY MONITOR
 
-Keeping it
-  - Change the password and turn on two-step sign-in. A leaked password is how strangers get in.
-  - Check who else has access in the app, and remove anyone who should not.
-  - Indoor security camera: unplug it when you are home. Not a baby monitor you rely on.
+A camera in your home is the highest-stakes device here. First lock out anyone who should not see it; then, if you can, replace its cloud firmware with something that stays on your LAN.
 
-Selling or giving it away
-  1. Save any footage you want, then delete it all in the app.
-  2. Remove the device in its app. Ring: Device Settings > General Settings > Remove This Device.
-  3. Hold its reset button until it restarts. Take out the memory card.
-  4. Cancel the subscription.
+KEEPING IT (stop it watching and tracking)
+  - Change the password and turn on two-step verification NOW. A reused/leaked password is how
+    strangers end up watching a stranger's camera. (Ring requires 2FA.)
+  - In the app, check who has shared access and remove anyone who should not be there.
+  - An indoor camera you only want sometimes: unplug it when you are home.
+
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - Cut the cloud entirely. Many cheap cams use Ingenic chips and take Thingino / OpenIPC,
+    open firmware with local RTSP and NO cloud. You flash it from the microSD card.
+    https://thingino.com  (and check its supported-hardware list for your exact model)
+    Known-good: many Wyze Cam v2/v3 and Pan models. NOT Wyze v4; Pan 3 has secure boot and
+    can brick — verify before you flash.
+  - Then point it at local software you own: Scrypted, Frigate or Home Assistant. No account,
+    no subscription, nothing leaves the house.
+  - This is the real de-spy: the camera physically cannot phone home when its firmware can't.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Save any footage you want, then delete all of it in the app.
+  2. Remove the device from the app (Ring: Device Settings > General Settings > Remove Device;
+     or Transfer Ownership to the buyer). Ring ownership is only released in the app.
+  3. Hold the hardware reset button until it restarts. Take out any microSD card.
+  4. Cancel the subscription (removing the device does not cancel it).
+
+Pages and projects:
+  Thingino: https://thingino.com
+  Ring transfer: https://ring.com/support/articles/k8jn9/transfer-ownership-of-a-ring-device
+
+Only your own device. One confirmation, no undo. au revoir.

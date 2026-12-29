@@ -1,10 +1,22 @@
 XBOX
 
-Keeping it
-  - Settings > Account > Privacy & online safety. Turn off optional diagnostic data and ads.
-  - Unplug a Kinect or headset you do not use.
+Reset wipes your accounts and saves; a Kinect/headset is the only mic.
 
-Selling or giving it away
-  1. Check your saves are in the cloud. Take the disc out.
-  2. Settings > System > Console info > Reset console > Reset and remove everything.
-  3. Remove it from your account: https://account.microsoft.com/devices
+KEEPING IT (stop it watching and tracking)
+  - Settings > Account > Privacy & online safety > Xbox privacy: turn off sharing you do not
+    want, and under Data collection turn optional diagnostic/usage data off.
+  - Unplug a Kinect or headset you are not using.
+
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - No custom firmware for a modern Xbox.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Make sure your saves are in the cloud; take any disc out.
+  2. Settings > System > Console info > Reset console > "Reset and remove everything".
+     (If it will not boot, there is a USB offline-reset image on Xbox support.)
+  3. Remove it from your account: https://account.microsoft.com/devices > the console > Remove.
+
+Pages and projects:
+  Reset: https://support.xbox.com/help/hardware-network/console/reset-console-to-factory-defaults
+
+Only your own device. One confirmation, no undo. au revoir.

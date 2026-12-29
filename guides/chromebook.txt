@@ -1,13 +1,33 @@
 CHROMEBOOK
 
-Keeping it
-  - Mic and camera: Settings > Privacy and security. Turn both off. Some models have a camera switch on the side.
-  - Delete what Google saved about you: https://myactivity.google.com
+ChromeOS is locked down and ties the device to Google. You can reset it, and on Intel/AMD models you can throw ChromeOS out entirely and run Linux.
 
-Selling or giving it away
-  1. Copy off anything in Downloads. It will be erased.
-  2. Sign out. Press Ctrl + Alt + Shift + R, choose Restart, then Powerwash, then Continue.
-  3. Stop at the welcome screen. Don't sign in again: the first account to sign in becomes the owner.
-  4. A work or school Chromebook can't be reset by you. Give it back to them.
+KEEPING IT (stop it watching and tracking)
+  - Mic and camera: Settings > Privacy and security > site/app permissions. Some lids have a
+    physical camera shutter.
+  - Delete what Google already has: https://myactivity.google.com
 
-Maker or official page: https://support.google.com/chromebook/answer/183084
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - Replace ChromeOS with Linux (Intel/AMD Chromebooks only; ARM models stop at Powerwash):
+    1. Powerwash and sign out.
+    2. Enter Developer Mode.
+    3. Disable firmware write protection. Depending on model this means a battery/WP
+    connector, a screw, or a Suzy-Q (CR50) cable. MrChromebox lists yours.
+    4. Run the MrChromebox Firmware Utility Script and install UEFI Full ROM.
+    https://docs.mrchromebox.tech  (and its supported-devices page first)
+    5. Boot a Linux USB and install normally.
+  - Even an "end of life" Chromebook that stopped getting ChromeOS updates becomes a normal,
+    updatable Linux laptop this way.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Copy anything in Downloads off the device; it gets erased.
+  2. Sign out. Press and hold Ctrl + Alt + Shift + R, choose Restart, then Powerwash, Continue.
+  3. Stop at the welcome screen. The first account to sign in after a Powerwash becomes the
+     owner, so do not sign back in yourself.
+  4. A work or school Chromebook cannot be reset by you; the admin must release it.
+
+Pages and projects:
+  Powerwash: https://support.google.com/chromebook/answer/183084
+  MrChromebox (firmware + supported list): https://docs.mrchromebox.tech
+
+Only your own device. One confirmation, no undo. au revoir.

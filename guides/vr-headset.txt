@@ -1,9 +1,19 @@
 META QUEST HEADSET
 
-Keeping it
-  - Settings > Privacy. Turn off app access to the mic and cameras, and data sharing.
-  - Cover it or switch it fully off when you are not using it. It has cameras facing your room.
+A Quest has inward and outward cameras and a mic, tied to a Meta account.
 
-Selling or giving it away
-  1. Meta Horizon app > your headset > Factory Reset.
-  2. Remove it from your Meta account.
+KEEPING IT (stop it watching and tracking)
+  - Settings > Privacy: turn off app access to the mic and cameras and the data sharing you can.
+  - It is off until you put it on and press power, but power it fully down when not in use.
+
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - No practical custom firmware; this is settings + reset.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Turn on cloud backup first if you want your app data.
+  2. Reset from the Meta Horizon phone app (your headset > Factory Reset), or hold power +
+     volume-down on the headset, pick Factory Reset with the volume keys, confirm with
+       power.
+  3. Remove it from your Meta account. The first login after a reset becomes the new owner.
+
+Only your own device. One confirmation, no undo. au revoir.

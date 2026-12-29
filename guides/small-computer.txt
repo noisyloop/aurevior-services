@@ -1,9 +1,22 @@
-RASPBERRY PI, STEAM DECK AND OTHER SMALL COMPUTERS
+RASPBERRY PI / STEAM DECK / MINI PC
 
-Keeping it
-  - Raspberry Pi: camera and mic are add-ons. Unplug them.
-  - Steam Deck: Settings > Privacy in Steam. The mic can be muted in quick settings.
+These are just computers; the data lives on a card or SSD.
 
-Selling or giving it away
-  1. Raspberry Pi: keep the memory card. That is where your data is.
-  2. Steam Deck: Settings > System > Factory Reset. Take the memory card out.
+KEEPING IT (stop it watching and tracking)
+  - Raspberry Pi: camera and mic are add-ons — unplug them. The Pi has no cloud of its own.
+  - Steam Deck: Settings > Privacy in Steam; mute the mic from Quick Settings.
+
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - Steam Deck is a normal PC — it dual-boots or fully installs Windows or any Linux.
+  - A Pi runs whatever you flash; nothing phones home unless you install something that does.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Raspberry Pi: just keep (or destroy) the microSD/USB — that is all your data. Re-flash it
+     with Raspberry Pi Imager for the next person.
+  2. Steam Deck: Settings > System > Factory Reset. Take out the microSD card.
+  3. mini PC: follow the Windows or Linux guide and secure-erase the SSD.
+
+Pages and projects:
+  Steam Deck recovery: https://help.steampowered.com/en/faqs/view/1B71-EDF2-EB6D-2BB3
+
+Only your own device. One confirmation, no undo. au revoir.

@@ -1,9 +1,23 @@
 HOMEPOD
 
-Keeping it
-  - Home app > hold the HomePod > settings. Turn off listening for "Siri".
-  - Strongest option: unplug it.
+A HomePod is an Apple microphone. Limited switches, then a reset that unlinks it.
 
-Selling or giving it away
-  1. Home app > hold the HomePod > settings > Remove or Reset HomePod.
-  2. Check it has gone from https://icloud.com/find
+KEEPING IT (stop it watching and tracking)
+  - Home app: hold the HomePod > scroll to settings. Turn off "Listen for Hey Siri" if unused.
+  - Delete Siri history: on a paired iPhone, Settings > Siri > Siri & Dictation History.
+
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - No custom firmware. Mute it or unplug it when you want privacy.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Ungroup a stereo pair first (Home app > the pair > Settings > Ungroup Accessories).
+  2. Home app: hold the HomePod > settings > Reset HomePod > Remove Accessory.
+  3. If it will not respond: unplug 10s, plug in, wait 10s, hold the top until the light turns
+     red and Siri says it is resetting; lift off after three beeps.
+  4. HomePod mini can also be restored over USB-C with Finder / the Apple Devices app.
+  5. Confirm it left https://appleid.apple.com devices.
+
+Pages and projects:
+  Reset: https://support.apple.com/en-us/108389
+
+Only your own device. One confirmation, no undo. au revoir.

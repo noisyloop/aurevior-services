@@ -1,9 +1,21 @@
 SONOS SPEAKER
 
-Keeping it
-  - Tap the mic button until its light goes out. Newer models also have a switch on the back.
-  - Remove the voice assistant in the Sonos app.
+Sonos has a mic for voice control and stays tied to your account until the next owner registers it. Mute it, then factory reset to wipe your data off it.
 
-Selling or giving it away
-  1. Factory reset it to erase your data. The buttons differ by model: see https://support.sonos.com
-  2. It can stay listed on your account until the new owner registers it.
+KEEPING IT (stop it watching and tracking)
+  - Tap the mic button until its light is off; newer models also have a hardware mic switch.
+  - Remove the voice assistant in the Sonos app if you set one up.
+
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - No custom firmware. This is mute + reset.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Ungroup it from any stereo pair or surround set first.
+  2. Factory reset to erase your services, playlists and favorites from the speaker. The button
+     combo differs by model — Sonos's page lists each; a green flashing light means done.
+  3. It stays listed on your account until the buyer registers it; that is normal.
+
+Pages and projects:
+  Reset: https://support.sonos.com/en-us/article/reset-your-sonos-product
+
+Only your own device. One confirmation, no undo. au revoir.

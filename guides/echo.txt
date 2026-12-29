@@ -1,12 +1,33 @@
-AMAZON ECHO AND ECHO SHOW
+AMAZON ECHO / ECHO SHOW
 
-Keeping it
-  - Press the mic button. A red light means the mic is off. Slide the camera cover shut on a Show.
-  - Delete your recordings: Alexa app > More > Alexa Privacy > Review Voice History.
-  - Strongest option: unplug it.
+An Echo is a microphone Amazon owns. You can mute it, wipe your recordings, and on some older models replace Amazon's software entirely with local, offline voice.
 
-Selling or giving it away
-  1. Delete your recordings first, as above.
-  2. Alexa app > Devices > pick it > Settings > Deregister.
-  3. Then factory reset it. Buttons differ by model, so look yours up on Amazon's help pages.
-  4. On an Echo Show, do NOT pick the reset that keeps your smart home connections.
+KEEPING IT (stop it watching and tracking)
+  - Press the mic/mic-off button: the red ring means the mic is electrically cut. On a Show,
+    slide the camera shutter closed too.
+  - Delete your voice history: Alexa app > More > Alexa Privacy > Review Voice History, and
+    set "Don't save recordings" / auto-delete. Or https://amazon.com/alexaprivacysettings
+  - Turn off "Help improve Alexa" and drop-in/communications you do not use.
+
+GOING FURTHER (free it: root, replace the firmware, cut the cloud)
+  - Repurpose an OLD Echo into a fully local Home Assistant voice box (no Amazon, no cloud):
+    - Echo Show 5 (1st/2nd gen): TECHO5 replaces Android+Alexa with Alpine Linux.
+    https://github.com/HuskerMinion/techo5
+    - Echo Dot 2nd gen: EchoMuse turns it into a local Assist satellite.
+    https://github.com/wilbowes/EchoMuse
+    - Echo Show 5 Gen1/Spot/Dot: unlocked bootloader + LineageOS exist for specific old
+    firmware (e.g. 6.5.7.1). Stay on that firmware and keep it OFF Wi-Fi so it is not
+    patched before you start. Newer firmware is patched; this can brick a device.
+  - The honest option for a newer Echo: there is no way in. Mute it, or stop using it.
+
+SELLING OR GIVING IT AWAY (wipe it, unlink it)
+  1. Delete your recordings first (above) — a reset/deregister does not guarantee they go.
+  2. Alexa app > Devices > Echo & Alexa > the device > Settings (gear) > Deregister.
+  3. Factory reset the hardware (buttons differ by model; Amazon's page lists each).
+  4. On an Echo Show, do NOT choose the reset that keeps smart-home connections.
+
+Pages and projects:
+  Reset (Show): https://www.amazon.com/gp/help/customer/display.html?nodeId=GD6UU5LZMGTZ5EF2
+  TECHO5: https://github.com/HuskerMinion/techo5
+
+Only your own device. One confirmation, no undo. au revoir.
