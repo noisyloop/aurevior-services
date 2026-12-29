@@ -22,7 +22,7 @@ iphone_nuke() {
   if [ -n "$KIND" ]; then
     case $(i -q com.apple.fmip -k IsAssociated) in
       true) printf '%s\n' "   ${Y}Find My is ON.${N} Way 1 below turns it off. Don't skip the password step, or the next owner is locked out." ;;
-      false) echo "   Find My is off. Good, the next owner won't be locked out." ;;
+      false) echo "   Find My is off, as far as I can tell. Check in Settings > your name > Find My." ;;
       *) cant "tell if Find My is on. Way 1 below turns it off either way" ;;
     esac
   fi
