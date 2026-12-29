@@ -5,18 +5,32 @@ Bleach for devices you own. No undo, no quarantine, no nagging.
 
 ```
 sudo ./aurevior bleach              # keep the OS, delete the junk, kill mic and camera
-sudo ./aurevior nuke [--no-desktop] # erase every internal disk, then install Debian
+sudo ./aurevior nuke [--no-desktop] # UNTESTED, don't run: erase every internal disk, install Debian
 sudo ./aurevior verify              # check mic and camera for a pulse
+```
+
+**Android**, on a USB cable from a Linux or Mac computer with [adb](https://developer.android.com/tools/releases/platform-tools):
+
+```
+./aurevior android bleach [--keep-mic] # delete the junk, switch off mic and camera
+./aurevior android nuke                # get it ready to sell: sign out, then erase
 ```
 
 It shows you the device, you type its name, it goes. It refuses to run over SSH, from a pipe or from cron.
 
+## Selling or giving away an old computer?
+You may not need this tool.
+- **Windows:** Settings > System > Recovery > Reset this PC > Remove everything. Turn on "Clean data" in the options.
+- **Mac:** System Settings > General > Transfer or Reset > Erase All Content and Settings (Apple silicon or T2 chip).
+- **Keeping it, just want it cleaner:** [BleachBit](https://www.bleachbit.org) clears caches, history and leftovers on Windows and Linux. It doesn't erase a whole computer for sale.
+
 ## Where it stands
-Only Linux has code today. Everything else below is a plan.
+Linux and Android have code. Everything else below is a plan.
 
 | Status | Meaning |
 |---|---|
 | **Works** | Tested in a VM. Not on real hardware yet. |
+| **New** | Tested against a fake device only. Try it on one you can spare. |
 | **Untested** | Code exists. Don't run it. |
 | **Planned** | No code yet. The device should allow it. |
 | **Partial** | Planned, but the maker blocks part of it. |
@@ -41,7 +55,7 @@ The plan is a starting point, not a promise. Each command gets checked against o
 ### Phones and tablets
 | Device | Bleach | Nuke |
 |---|---|---|
-| Android phone or tablet | Planned, over a USB cable | Planned, if the bootloader unlocks: LineageOS or postmarketOS |
+| Android phone or tablet | **New** | **New**: walks you through a safe erase. Points to LineageOS |
 | Amazon Fire tablet | Partial | Partial: few models unlock |
 | iPhone X and older | Guide only | Planned: erase, then show jailbreak and Linux options |
 | iPhone XR, XS and newer | Guide only | Planned: erase. No Linux |
@@ -51,7 +65,7 @@ The plan is a starting point, not a promise. Each command gets checked against o
 ### TVs and streaming
 | Device | Bleach | Nuke |
 |---|---|---|
-| Android TV, Google TV | Planned, over adb | Partial: LineageOS on a few models, otherwise factory reset |
+| Android TV, Google TV | **New**, USB debugging port needed | Guide only: factory reset |
 | Fire TV | Partial, over adb | Guide only: factory reset |
 | Samsung TV (Tizen) | Guide only | Guide only: factory reset |
 | LG TV (webOS) | Guide only | Guide only: factory reset |
@@ -88,9 +102,12 @@ Missing one? Open an issue with the make and model.
 - Catch: Windows files the mic under the same device class as the speakers. Block the whole class and sound goes too.
 
 ### Android and Android TV
-- Remove junk over adb. Without root this only removes it for your user: the original stays in the system partition and a factory reset brings it back.
-- With root, delete it from the system partition too.
-- Nuke needs an unlockable bootloader and an exact model match. Many carrier phones, and Samsungs sold in the US and Canada, never unlock.
+**Bleach** removes preinstalled junk on the list in `lists/android-junk.txt`. Apps you installed yourself are left alone.
+- The factory copies stay in the system partition, so a factory reset brings the junk back. Deleting those too, with root, isn't built.
+- On Android 12 and up it asks Android to switch off the mic and camera. That's a switch, not a deletion: anyone holding the phone can turn it back on. **Calls are silent while the mic is off**, so use `--keep-mic` on a phone you call from.
+
+**Nuke** gets a device ready to sell. It checks you're signed out, because a phone reset while signed in can stay locked to you. It checks the storage is encrypted, because that's what makes a reset unrecoverable. Then it shows you the last taps to erase it on the phone itself.
+- It doesn't flash LineageOS for you: the steps differ for every model. It points you to the right page.
 
 ### macOS
 - Delete what the system allows. Turn off Siri, ads and analytics.
@@ -115,7 +132,7 @@ Missing one? Open an issue with the make and model.
 ## Decide before we code
 1. **Windows sound:** kill the speakers along with the mic, like Linux does, or keep the speakers and only disable the mic?
 2. **TVs without a USB debug port:** some only offer adb over Wi-Fi. That breaks "never over a network". Allow it on your home network, or leave those TVs as guide only?
-3. **Order:** proposed is finish Linux nuke, then Android and Android TV, Windows, Chromebook, macOS, iPhone, routers, then the guides.
+3. **What comes after Android.** Linux nuke is parked for now.
 
 ## Bleach (Linux)
 - Purges what's in `lists/linux-junk.txt` (edit it), and stops apt from reinstalling it. Skips a package if removing it would take your desktop, network or kernel along.
@@ -143,7 +160,7 @@ Boot a Debian live USB and run it from there. It won't erase the disk it's runni
 - Then installs Debian without camera or mic drivers, and prints a login with a one-time password.
 
 ## Tests
-`tests/killav_test.sh` runs anywhere, on a fake module tree. The real tests boot throwaway VMs with fake disks:
+`tests/killav_test.sh` and `tests/android_test.sh` run anywhere in seconds, on fakes. The real tests boot throwaway VMs with fake disks:
 
 ```
 python3 tests/vm/mirror.py WORK/cache &
